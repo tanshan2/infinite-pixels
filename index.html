@@ -511,21 +511,44 @@ button{font:inherit;color:inherit}
   .nc-hd,.nc-ft{padding:0 14px}
 }
 
-/* the news card under the title on the opening view: a picture, what it is, and the way in */
-.news{position:relative;display:grid;grid-template-columns:76px 1fr;grid-template-areas:"pic k" "pic t" "pic s" "pic go";column-gap:16px;row-gap:3px;align-items:start;max-width:460px;margin-top:8px;padding:12px 16px 12px 12px;border:1px solid rgba(242,166,90,.45);background:linear-gradient(100deg,rgba(242,166,90,.14),rgba(6,12,15,.78) 60%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ivory);text-decoration:none;pointer-events:auto;transition:border-color .3s,background .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
-.news:hover,.news:focus-visible{border-color:var(--ember);transform:translateX(3px)}
-.news:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
-.news .brk{border-color:var(--ember)}
-.news-pic{grid-area:pic;display:block;width:76px;height:95px;overflow:hidden;border:1px solid rgba(237,230,211,.18)}
-.news-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.news:hover .news-pic img{transform:scale(1.06)}
-.news-k{grid-area:k;display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:10px;letter-spacing:.18em;color:var(--ember)}
-.pulse{position:relative;flex:none;width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 8px var(--ember)}
+/* the news pill under the title: brings the banners back */
+.news-pill{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:4px;padding:9px 14px;border:1px solid rgba(242,166,90,.5);background:rgba(242,166,90,.08);color:var(--ivory);font:inherit;font-size:12.5px;letter-spacing:.08em;cursor:pointer;pointer-events:auto;transition:background .25s,border-color .25s}
+.news-pill:hover,.news-pill:focus-visible{background:rgba(242,166,90,.18);border-color:var(--ember)}.news-pill .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:var(--ember)}.news-pill u{text-decoration:none;color:var(--ember)}
+.cap.center .news-pill{align-self:center}
+.pulse{position:relative;flex:none;display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 8px var(--ember)}
 .pulse::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--ember);opacity:0;animation:npulse 2.2s ease-out infinite}
 @keyframes npulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.2);opacity:0}}
-.news-t{grid-area:t;font-family:var(--f-serif);font-weight:700;font-size:19px;letter-spacing:.08em;line-height:1.25}.news-t em{font-style:normal;color:var(--ember)}
-.news-s{grid-area:s;font-size:12.5px;line-height:1.65;color:#CFC8B6;letter-spacing:.02em;text-wrap:pretty}
-.news-go{grid-area:go;margin-top:4px;font-size:12px;letter-spacing:.14em;color:var(--ember);white-space:nowrap}.news-go u{text-decoration:none;display:inline-block;transition:transform .3s}.news:hover .news-go u{transform:translateX(4px)}
-.cap{z-index:3}.cap.center .news{background:linear-gradient(100deg,#1E1710,#0B1013 60%);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 10px 30px rgba(0,0,0,.6);align-self:center;grid-template-columns:64px 1fr;max-width:min(400px,calc(100vw - 32px));padding:10px 12px 10px 10px;text-align:left}.cap.center .news-pic{width:64px;height:80px}.cap.center .news-t{font-size:16px}.cap.center .news-s{font-size:11.5px;line-height:1.5}.cap.center .news-k{font-size:9px;letter-spacing:.12em}
+/* the banners */
+.nw{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:calc(18px + var(--st)) 18px calc(18px + var(--sb));background:rgba(3,6,8,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.nw.on{opacity:1;visibility:visible;transition:opacity .4s}
+.nw-in{display:flex;flex-direction:column;gap:14px;width:min(1080px,100%);max-height:100%}
+.nw-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.24em;color:var(--cyan)}
+.nw-hd span{display:flex;align-items:center;gap:10px}.nw-hd i{font-style:normal;opacity:.6}.nw-hd em{font-style:normal;color:var(--ivory);font-family:var(--f-body);letter-spacing:.2em}
+.nw-x{border:1px solid rgba(98,189,221,.3);background:rgba(6,12,15,.7);color:var(--ivory);font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;padding:8px 12px;cursor:pointer}.nw-x:hover{border-color:var(--ember);color:var(--ember)}
+.nw-b{position:relative;display:flex;align-items:flex-end;min-height:clamp(200px,32vh,300px);overflow:hidden;border:1px solid rgba(98,189,221,.22);background:#0A0E11;opacity:0;transform:translateY(22px);transition:opacity .6s var(--d) cubic-bezier(.2,.8,.2,1),transform .7s var(--d) cubic-bezier(.2,.8,.2,1)}
+.nw.on .nw-b{opacity:1;transform:none}
+.nw-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04);transition:transform 9s linear}
+.nw.on .nw-bg{transform:scale(1.14)}
+.nw-paw .nw-bg{background-position:center 38%}
+.nw-b::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,8,10,.94) 0%,rgba(6,8,10,.82) 38%,rgba(6,8,10,.15) 78%),linear-gradient(0deg,rgba(6,8,10,.6),transparent 55%)}
+.nw-b::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.nw-b .brk{z-index:2;border-color:var(--ember)}
+.nw-c{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;max-width:min(560px,92%);padding:clamp(18px,3vw,34px)}
+.nw-k{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.26em;color:var(--ember)}
+.nw-no{padding:2px 6px;border:1px solid rgba(242,166,90,.55);letter-spacing:.1em}.nw-zh{letter-spacing:.2em}
+.nw-logo{align-self:flex-start;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;color:var(--ivory);text-decoration:none}
+.nw-l{font-family:var(--f-serif);font-weight:700;font-size:clamp(32px,5vw,58px);line-height:1.02;letter-spacing:.05em;transition:color .25s,text-shadow .25s}.nw-l em{font-style:normal;color:var(--ember)}
+.nw-naval .nw-l{font-family:var(--f-display);font-weight:700;letter-spacing:.14em;font-size:clamp(28px,4.4vw,52px)}
+.nw-l2{font-family:var(--f-serif);font-size:clamp(16px,1.8vw,22px);letter-spacing:.3em;color:#CFC8B6}
+.nw-go{flex-basis:100%;margin-top:2px;font-size:12.5px;letter-spacing:.16em;color:var(--ember);border-bottom:1px solid transparent;transition:border-color .25s}
+.nw-go u{text-decoration:none;display:inline-block;transition:transform .3s}
+.nw-logo:hover .nw-l,.nw-logo:focus-visible .nw-l{text-shadow:0 0 24px rgba(242,166,90,.55)}.nw-logo:hover .nw-go u,.nw-logo:focus-visible .nw-go u{transform:translateX(5px)}
+.nw-logo:focus-visible{outline:2px solid var(--ember);outline-offset:6px}
+.nw-s{margin:2px 0 0;font-size:14px;line-height:1.75;color:#D8D1C0;text-wrap:pretty}
+.nw-m{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;color:var(--mute)}
+.nw-ft{margin:0;text-align:center;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;color:var(--mute)}
+@media (max-width:720px){.nw{place-items:start center;overflow-y:auto}.nw-in{gap:10px}.nw-hd span{font-size:0;gap:10px}.nw-hd i{display:none}.nw-hd em{font-size:12px}.nw-x{white-space:nowrap;padding:7px 10px;font-size:10px}.nw-b{min-height:240px}.nw-b::before{background:linear-gradient(0deg,rgba(6,8,10,.96) 0%,rgba(6,8,10,.78) 55%,rgba(6,8,10,.2) 100%)}.nw-s{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.nw-b,.nw.on .nw-b{transition:none;opacity:1;transform:none}.nw-bg,.nw.on .nw-bg{transition:none;transform:none}}
 @media (prefers-reduced-motion:reduce){.pulse::after{animation:none}}
 </style>
 </head>
@@ -618,6 +641,7 @@ button{font:inherit;color:inherit}
     <div id="detailBody" style="display:flex;flex-direction:column;gap:22px"></div>
   </aside>
 
+  <div class="nw" id="newsOv" role="dialog" aria-modal="true" inert></div>
   <canvas id="meteor" aria-hidden="true"></canvas><div id="cursor" aria-hidden="true"><span></span></div>
 </div>
 
@@ -4766,12 +4790,29 @@ function ncItems() {
 }
 // news on the opening view: the newest project, not yet open, one click from the title
 function newsHTML() { const zh = lang === 'zh';
-  return `<a class="news" href="paw-thread.html${zh ? '' : '?lang=en'}" aria-label="${zh ? '新项目即将上线：PAW & THREAD 宠物定制品牌，查看项目' : 'New project coming soon: PAW & THREAD, a personalised pet brand. View the project'}"><i class="brk tl"></i><i class="brk br"></i>`
-    + `<span class="news-pic"><img src="assets/paw-thread/keychain-poster.jpg" alt="" width="832" height="1040" loading="lazy"></span>`
-    + `<span class="news-k"><b class="pulse"></b>${zh ? 'NEWS · 新项目即将上线' : 'NEWS · NEW PROJECT, COMING SOON'}</span>`
-    + `<span class="news-t">PAW <em>&amp;</em> THREAD</span>`
-    + `<span class="news-s">${zh ? '我正在做的宠物定制品牌：把你家宠物的肖像和名字，做成卫衣、钥匙扣、包挂和纪念用品。' : 'A pet brand I am building: your pet’s portrait and name on sweatshirts, keychains, bag charms and keepsakes.'}</span>`
-    + `<span class="news-go">${zh ? '查看项目' : 'View the project'} <u aria-hidden="true">→</u></span></a>`; }
+  return `<button class="news-pill" type="button" data-newsopen><b class="pulse"></b><span class="k">NEWS · 02</span><span>${zh ? '两个新项目即将上线' : 'Two new projects, coming soon'}</span><u aria-hidden="true">→</u></button>`; }
+// two banners over the opening view: what is coming next. Only a banner's name goes in; anywhere else, Esc or the close button puts them away
+const NEWS = [
+  { id: 'paw', href: 'paw-thread.html', img: 'assets/paw-thread/keychain-poster.jpg', logo: 'PAW <em>&amp;</em> THREAD', sub2: { zh: '', en: '' },
+    meta: { zh: '宠物定制品牌 · Shopify 独立站 · 美国 / 加拿大', en: 'Pet brand · Shopify store · US / Canada' },
+    sum: { zh: '把你家宠物的肖像和名字，做成卫衣、钥匙扣、包挂和纪念用品。', en: 'Your pet’s portrait and name on sweatshirts, keychains, bag charms and keepsakes.' } },
+  { id: 'naval', href: 'naval/', img: null, logo: 'STEEL <em>SEAS</em>', sub2: { zh: '钢铁海战', en: '' },
+    meta: { zh: '3D 海战游戏 · 网页 · 建议用电脑', en: '3D naval game · web · best on a computer' },
+    sum: { zh: '用方块和零件造一战、二战军舰，或者开着大和、衣阿华、俾斯麦这些名舰出海对战。', en: 'Build a First or Second World War warship from blocks and parts, or take Yamato, Iowa or Bismarck to sea and fight.' } },
+];
+const newsEl = document.getElementById('newsOv');
+function buildNews() { const zh = lang === 'zh';
+  newsEl.setAttribute('aria-label', zh ? '新动态' : 'News');
+  newsEl.innerHTML = `<div class="nw-in"><div class="nw-hd"><span><b class="pulse"></b>INCOMING TRANSMISSION <i>//</i> <em>${zh ? '新动态' : 'NEWS'}</em></span><button class="nw-x" type="button" data-nwclose>[ ESC ] ${zh ? '关闭' : 'CLOSE'} ✕</button></div>`
+    + NEWS.map((n, i) => `<article class="nw-b nw-${n.id}" style="--d:${0.12 + i * 0.14}s"><span class="nw-bg" style="background-image:url('${n.img || IMG.naval}')"></span><i class="brk tl"></i><i class="brk tr"></i><i class="brk bl"></i><i class="brk br"></i>`
+      + `<div class="nw-c"><span class="nw-k"><span class="nw-no">0${i + 1}</span>COMING SOON<span class="nw-zh">${zh ? ' · 即将上线' : ''}</span></span>`
+      + `<a class="nw-logo" href="${n.href}${lang === 'en' && n.id === 'paw' ? '?lang=en' : ''}" data-cur="go"><span class="nw-l">${n.logo}</span>${n.sub2[lang] ? `<span class="nw-l2">${n.sub2[lang]}</span>` : ''}<span class="nw-go">${n.id === 'paw' ? (zh ? '查看项目' : 'View project') : (zh ? '抢先试玩' : 'Play the preview')} <u aria-hidden="true">→</u></span></a>`
+      + `<p class="nw-s">${n.sum[lang]}</p><span class="nw-m">${n.meta[lang]}</span></div></article>`).join('')
+    + `<p class="nw-ft">${zh ? '点横幅上的名字进入 · 点其他任何地方回到首页' : 'Click a name to go in · click anywhere else to return'}</p></div>`; }
+function setNews(open) { if (open === newsEl.classList.contains('on')) return; newsEl.classList.toggle('on', open); newsEl.inert = !open; if (open) { UI.sheet(true); const x = newsEl.querySelector('.nw-x'); if (x) x.focus({ preventScroll: true }); } else UI.sheet(false); }
+newsEl.addEventListener('click', (e) => { if (e.target.closest('.nw-logo')) return; setNews(false); });
+document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-newsopen]')) setNews(true); });
+let newsShown = false; function newsAuto() { if (newsShown) return; newsShown = true; let seen = false; try { seen = sessionStorage.getItem('ip-news') === '1'; sessionStorage.setItem('ip-news', '1'); } catch (e) {} if (!seen && !sv.id && !cityMode && !/[?&]nonews\b/.test(location.search)) setTimeout(() => { if (!sv.id && !cityMode) setNews(true); }, 900); }
 function buildIndex() {
   NC.items = ncItems(); const zh = lang === 'zh';
   const row = (it, i) => `<button class="row nc-r${i === NC.sel ? ' on' : ''}" type="button" data-node="${it.id}" data-i="${i}"><span class="c">${it.code}</span><span class="nm">${esc(it.kind === 'home' ? t('ncHome') : name(it.n))}${zh && it.n ? `<span class="en">${esc(it.n.en)}</span>` : ''}</span><span class="d"${it.kind === 'city' ? ` data-dist="${it.id}"` : ''}>${it.kind === 'sat' ? it.n.rho.toFixed(2) + 'R' : it.kind === 'moon' ? '60R' : it.kind === 'home' ? '⌂' : ''}</span></button>`;
@@ -4923,6 +4964,7 @@ function zoomBy(f) { UI.zoom(f > 1); if (cityMode) { const base = cityR(); Rt = 
 const keys = new Set();
 addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
+  if (k === 'escape' && newsEl.classList.contains('on')) { setNews(false); return; }
   if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName || '')) { if (k === 'escape' && sv.id === 'contact' && room.chan) { e.target.blur(); room.chan = null; roomRender(); } return; } // typing in a field is not steering the ship
   if (k === 'escape' && sv.id === 'contact' && room.chan && room.chan.i >= 3 && !room.leave) { room.chan = null; roomRender(); return; }
   if (indexEl.classList.contains('open') && (k === 'arrowdown' || k === 'arrowup' || k === 'enter')) { e.preventDefault(); if (k === 'enter') { const b = document.querySelector(`#indexList .nc-r[data-i="${NC.sel}"]`); if (b) b.click(); } else ncPick(NC.sel + (k === 'arrowdown' ? 1 : -1)); return; } // the nav computer: pick a destination and engage
@@ -4948,7 +4990,7 @@ const cursorEl = $('#cursor'), cursorLabel = cursorEl.querySelector('span');
 /* ---------- the pointer is a small meteor: a tumbling rock of pixels, its leading edge glowing, a trail of embers burning out behind it ---------- */
 const MET = { x: -99, y: -99, vx: 0, vy: 0, rot: 0, parts: [], raf: 0, cv: $('#meteor'), w: 0, h: 0, sq: 0, hotK: 0, boomT: 9, rings: [], down: null, away: false };
 const MET_HOT = 'button,a,label,summary,[role="button"],[data-cur],[data-node],[data-hot],[data-work],#mini,video'; // things to press: the meteor locks on to them
-const MET_UI = MET_HOT + ',input,textarea,select,.sheet,.hud,.paintbar,.rm-card,.rm-shot,.rm-chat,.rm-bp,.rm-disp,.rm-btns,.lm'; // anywhere a click means something: no explosion there
+const MET_UI = MET_HOT + ',.nw,input,textarea,select,.sheet,.hud,.paintbar,.rm-card,.rm-shot,.rm-chat,.rm-bp,.rm-disp,.rm-btns,.lm'; // anywhere a click means something: no explosion there
 // a click on nothing: the meteor strikes. A flash, a shock ring, chunks of rock and embers thrown out, a puff of smoke; then a new one fades in
 function metBoom(x, y, quiet) {
   MET.boomT = 0; MET.rings.push({ x, y, t: 0 }); const R = ['#B3A08C', '#85735F', '#54473C', '#3A302A'];
@@ -5033,7 +5075,7 @@ function applyLang() {
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
   $('#hint').textContent = fine ? t('hintM') : t('hintT'); $('#paintTip').textContent = fine ? t('tipM') : t('tipT');
   if (sv.id) { if (ROOMS[sv.id]) roomRender(); else svRender(); }
-  buildMarkers(); buildIndex(); refreshDist(); setSheet(detailEl, false); fillLandmark();
+  buildMarkers(); buildIndex(); buildNews(); refreshDist(); setSheet(detailEl, false); fillLandmark();
 }
 
 /* ---------- film grain ---------- */
@@ -5146,7 +5188,7 @@ function drawCat() { app.classList.toggle('cat', CAT.t >= 0 && CAT.t < CATK.DUR 
 let last = performance.now(), miniTick = 0;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt; idle += dt;
-  if (!introDone) { introT += dt; if (introT > INTRO * 0.72) app.classList.add('ready'); if (introT >= INTRO) { introDone = true; if (!flight) app.classList.remove('cine'); } }
+  if (!introDone) { introT += dt; if (introT > INTRO * 0.72) { app.classList.add('ready'); newsAuto(); } if (introT >= INTRO) { introDone = true; if (!flight) app.classList.remove('cine'); } }
   if (keys.size && !sv.id) { const L = keys.has('arrowleft') || keys.has('a'), Rk = keys.has('arrowright') || keys.has('d'), Uk = keys.has('arrowup') || keys.has('w'), Dk = keys.has('arrowdown') || keys.has('s');
     if (cityMode) { if (G) cam.yaw += ((Rk ? 1 : 0) - (L ? 1 : 0)) * 1.5 * dt; else panScreen(((L ? 1 : 0) - (Rk ? 1 : 0)) * 620 * dt, 0); panScreen(0, ((Uk ? 1 : 0) - (Dk ? 1 : 0)) * 520 * dt); clampCity(); }
     else { const sp = 1.1 * Math.min(1, R0 / cam.R * 1.4) * dt; if (L) cam.lon -= sp; if (Rk) cam.lon += sp; if (Uk) cam.lat = Math.min(1.35, cam.lat + sp); if (Dk) cam.lat = Math.max(-1.35, cam.lat - sp); }
@@ -5190,7 +5232,7 @@ app.addEventListener('scroll', () => { app.scrollLeft = 0; app.scrollTop = 0; })
 addEventListener('scroll', () => { if (scrollX || scrollY) scrollTo(0, 0); });
 addEventListener('resize', resize);
 resize(); applyLang(); layout(0);
-if (reduced) app.classList.add('ready');
+if (reduced) { app.classList.add('ready'); newsAuto(); }
 setTimeout(() => warmCity('gz'), 1200);
 requestAnimationFrame((n) => { last = n; frame(n); });
 })();
