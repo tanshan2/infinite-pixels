@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" translate="no">
+<html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
@@ -301,8 +301,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 (() => {
   document.documentElement.classList.add('js');
-  // the language follows the personal site: ?lang=en from it, otherwise Chinese; the switch keeps it in the links back
-  let lang = /[?&]lang=en\b/.test(location.search) ? 'en' : 'zh';
+  // the language follows the personal site: ?lang=zh from it, otherwise English; the switch keeps it in the links back
+  let lang = /[?&]lang=zh\b/.test(location.search) ? 'zh' : 'en';
   const store = { zh: 'https://pawthreadstudio.com/zh-hans', en: 'https://pawthreadstudio.com/en' };
   function apply() {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
@@ -310,9 +310,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     document.querySelectorAll('[data-store]').forEach((a) => { a.href = store[lang]; });
     document.querySelectorAll('[data-mat]').forEach((a) => { a.href = store[lang] + '/pages/materials-and-craft'; });
-    document.querySelectorAll('[data-home]').forEach((a) => { a.href = 'index.html' + (lang === 'en' ? '?lang=en' : ''); });
+    document.querySelectorAll('[data-home]').forEach((a) => { a.href = 'index.html' + (lang === 'zh' ? '?lang=zh' : ''); });
     document.title = 'PAW & THREAD · ' + (lang === 'zh' ? '项目案例' : 'Case study') + ' · Infinite Pixels';
-    const u = new URL(location.href); if (lang === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang'); history.replaceState(null, '', u);
+    const u = new URL(location.href); if (lang === 'zh') u.searchParams.set('lang', 'zh'); else u.searchParams.delete('lang'); history.replaceState(null, '', u);
   }
   document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; apply(); }));
   apply();
