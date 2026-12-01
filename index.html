@@ -4822,7 +4822,7 @@ function buildNews() { const zh = lang === 'zh';
 function setNews(open) { if (open === newsEl.classList.contains('on')) return; newsEl.classList.toggle('on', open); newsEl.inert = !open; if (open) { UI.sheet(true); const x = newsEl.querySelector('.nw-x'); if (x) x.focus({ preventScroll: true }); } else UI.sheet(false); }
 newsEl.addEventListener('click', (e) => { if (e.target.closest('.nw-logo,.nw-go')) return; setNews(false); });
 document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-newsopen]')) setNews(true); });
-let newsShown = false; function newsAuto() { if (newsShown) return; newsShown = true; let seen = false; try { seen = sessionStorage.getItem('ip-news') === '1'; sessionStorage.setItem('ip-news', '1'); } catch (e) {} if (!seen && !sv.id && !cityMode && !/[?&]nonews\b/.test(location.search)) setTimeout(() => { if (!sv.id && !cityMode) setNews(true); }, 900); }
+let newsShown = false; function newsAuto() { if (newsShown) return; newsShown = true; if (!sv.id && !cityMode && !/[?&]nonews\b/.test(location.search)) setTimeout(() => { if (!sv.id && !cityMode) setNews(true); }, 900); } // every time the page opens or is reloaded
 function buildIndex() {
   NC.items = ncItems(); const zh = lang === 'zh';
   const row = (it, i) => `<button class="row nc-r${i === NC.sel ? ' on' : ''}" type="button" data-node="${it.id}" data-i="${i}"><span class="c">${it.code}</span><span class="nm">${esc(it.kind === 'home' ? t('ncHome') : name(it.n))}${zh && it.n ? `<span class="en">${esc(it.n.en)}</span>` : ''}</span><span class="d"${it.kind === 'city' ? ` data-dist="${it.id}"` : ''}>${it.kind === 'sat' ? it.n.rho.toFixed(2) + 'R' : it.kind === 'moon' ? '60R' : it.kind === 'home' ? '⌂' : ''}</span></button>`;
