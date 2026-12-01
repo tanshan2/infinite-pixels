@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" translate="no">
 <head>
+<meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>html{color-scheme:dark}body{margin:0}[hidden]{display:none!important}</style>
@@ -518,37 +519,42 @@ button{font:inherit;color:inherit}
 .pulse{position:relative;flex:none;display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 8px var(--ember)}
 .pulse::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--ember);opacity:0;animation:npulse 2.2s ease-out infinite}
 @keyframes npulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.2);opacity:0}}
-/* the banners */
-.nw{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:calc(18px + var(--st)) 18px calc(18px + var(--sb));background:rgba(3,6,8,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+/* coming soon: a pixel heading and two posters */
+.nw{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:calc(18px + var(--st)) 18px calc(18px + var(--sb));background:radial-gradient(ellipse at 50% 40%,rgba(10,16,20,.82),rgba(3,5,7,.94) 70%);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
 .nw.on{opacity:1;visibility:visible;transition:opacity .4s}
-.nw-in{display:flex;flex-direction:column;gap:14px;width:min(1080px,100%);max-height:100%}
-.nw-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.24em;color:var(--cyan)}
-.nw-hd span{display:flex;align-items:center;gap:10px}.nw-hd i{font-style:normal;opacity:.6}.nw-hd em{font-style:normal;color:var(--ivory);font-family:var(--f-body);letter-spacing:.2em}
-.nw-x{border:1px solid rgba(98,189,221,.3);background:rgba(6,12,15,.7);color:var(--ivory);font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;padding:8px 12px;cursor:pointer}.nw-x:hover{border-color:var(--ember);color:var(--ember)}
-.nw-b{position:relative;display:flex;align-items:flex-end;min-height:clamp(200px,32vh,300px);overflow:hidden;border:1px solid rgba(98,189,221,.22);background:#0A0E11;opacity:0;transform:translateY(22px);transition:opacity .6s var(--d) cubic-bezier(.2,.8,.2,1),transform .7s var(--d) cubic-bezier(.2,.8,.2,1)}
-.nw.on .nw-b{opacity:1;transform:none}
-.nw-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04);transition:transform 9s linear}
-.nw.on .nw-bg{transform:scale(1.14)}
-.nw-paw .nw-bg{background-position:center 38%}
-.nw-b::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,8,10,.94) 0%,rgba(6,8,10,.82) 38%,rgba(6,8,10,.15) 78%),linear-gradient(0deg,rgba(6,8,10,.6),transparent 55%)}
-.nw-b::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
-.nw-b .brk{z-index:2;border-color:var(--ember)}
-.nw-c{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;max-width:min(560px,92%);padding:clamp(18px,3vw,34px)}
-.nw-k{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.26em;color:var(--ember)}
-.nw-no{padding:2px 6px;border:1px solid rgba(242,166,90,.55);letter-spacing:.1em}.nw-zh{letter-spacing:.2em}
-.nw-logo{align-self:flex-start;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;color:var(--ivory);text-decoration:none}
-.nw-l{font-family:var(--f-serif);font-weight:700;font-size:clamp(32px,5vw,58px);line-height:1.02;letter-spacing:.05em;transition:color .25s,text-shadow .25s}.nw-l em{font-style:normal;color:var(--ember)}
-.nw-naval .nw-l{font-family:var(--f-display);font-weight:700;letter-spacing:.14em;font-size:clamp(28px,4.4vw,52px)}
-.nw-l2{font-family:var(--f-serif);font-size:clamp(16px,1.8vw,22px);letter-spacing:.3em;color:#CFC8B6}
-.nw-go{flex-basis:100%;margin-top:2px;font-size:12.5px;letter-spacing:.16em;color:var(--ember);border-bottom:1px solid transparent;transition:border-color .25s}
-.nw-go u{text-decoration:none;display:inline-block;transition:transform .3s}
-.nw-logo:hover .nw-l,.nw-logo:focus-visible .nw-l{text-shadow:0 0 24px rgba(242,166,90,.55)}.nw-logo:hover .nw-go u,.nw-logo:focus-visible .nw-go u{transform:translateX(5px)}
-.nw-logo:focus-visible{outline:2px solid var(--ember);outline-offset:6px}
-.nw-s{margin:2px 0 0;font-size:14px;line-height:1.75;color:#D8D1C0;text-wrap:pretty}
-.nw-m{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;color:var(--mute)}
+.nw-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;width:min(860px,100%);margin:auto}
+.nw-x{position:fixed;top:calc(18px + var(--st));right:18px;z-index:2;border:1px solid rgba(237,230,211,.25);background:rgba(6,10,12,.7);color:var(--ivory);font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;padding:8px 12px;cursor:pointer;transition:border-color .2s,color .2s}.nw-x:hover{border-color:var(--ember);color:var(--ember)}
+.nw-top{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;opacity:0;transform:translateY(-10px);transition:opacity .5s .1s,transform .6s .1s cubic-bezier(.2,.8,.2,1)}
+.nw.on .nw-top{opacity:1;transform:none}
+.nw-k{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.28em;color:var(--cyan)}.nw-k i{font-style:normal;opacity:.6}
+.nw-title{display:block;max-width:100%;height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 18px rgba(242,166,90,.18))}
+.nw-sub{font-family:var(--f-serif);font-size:15px;letter-spacing:.4em;color:#CFC8B6}
+.nw-row{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%}
+.nw-p{position:relative;display:flex;flex-direction:column;border:1px solid rgba(237,230,211,.14);background:#0B0F12;opacity:0;transform:translateY(26px);transition:opacity .6s var(--d) cubic-bezier(.2,.8,.2,1),transform .7s var(--d) cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.nw.on .nw-p{opacity:1;transform:none}
+.nw-p:hover{border-color:rgba(242,166,90,.6);box-shadow:0 20px 60px -20px rgba(242,166,90,.25)}
+.nw-p .brk{border-color:var(--ember);opacity:0;transition:opacity .3s}.nw-p:hover .brk{opacity:1}
+.nw-pic{position:relative;aspect-ratio:4/3.4;overflow:hidden;background:#151A1E}
+.nw-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.nw-paw .nw-pic img{object-position:center 40%}.nw-naval .nw-pic img{object-position:center 30%}
+.nw-p:hover .nw-pic img{transform:scale(1.05)}
+.nw-pic::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0B0F12 0%,rgba(11,15,18,0) 45%),repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px)}
+.nw-no{position:absolute;left:14px;top:14px;z-index:1;padding:3px 7px;background:rgba(6,8,10,.7);border:1px solid rgba(242,166,90,.5);font-family:var(--f-mono);font-size:11px;color:var(--ember);letter-spacing:.1em}
+.nw-soon{position:absolute;right:14px;top:14px;z-index:1;padding:4px 9px;background:var(--ember);color:#0B0F12;font-family:var(--f-mono);font-size:10px;font-weight:500;letter-spacing:.2em}
+.nw-c{display:flex;flex-direction:column;gap:8px;padding:2px 22px 22px;margin-top:-30px;position:relative;z-index:1}
+.nw-logo{align-self:flex-start;display:flex;flex-direction:column;gap:2px;color:var(--ivory);text-decoration:none}
+.nw-l{font-family:var(--f-serif);font-weight:700;font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:.05em;transition:color .25s}.nw-l em{font-style:normal;color:var(--ember)}
+.nw-naval .nw-l{font-family:var(--f-display);letter-spacing:.12em;font-size:clamp(22px,2.6vw,29px)}
+.nw-l2{font-family:var(--f-serif);font-size:15px;letter-spacing:.3em;color:#CFC8B6}
+.nw-logo:hover .nw-l{color:var(--ember)}
+.nw-s{margin:2px 0 0;font-size:13.5px;line-height:1.75;color:#CFC8B6;text-wrap:pretty}
+.nw-m{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;color:var(--mute)}
+.nw-go{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:10px 16px;border:1px solid var(--ember);color:var(--ember);font-size:12.5px;letter-spacing:.16em;text-decoration:none;transition:background .25s,color .25s}
+.nw-go:hover,.nw-go:focus-visible{background:var(--ember);color:#0B0F12}.nw-go u{text-decoration:none}
+.nw-logo:focus-visible,.nw-go:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
 .nw-ft{margin:0;text-align:center;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;color:var(--mute)}
-@media (max-width:720px){.nw{place-items:start center;overflow-y:auto}.nw-in{gap:10px}.nw-hd span{font-size:0;gap:10px}.nw-hd i{display:none}.nw-hd em{font-size:12px}.nw-x{white-space:nowrap;padding:7px 10px;font-size:10px}.nw-b{min-height:240px}.nw-b::before{background:linear-gradient(0deg,rgba(6,8,10,.96) 0%,rgba(6,8,10,.78) 55%,rgba(6,8,10,.2) 100%)}.nw-s{font-size:13px}}
-@media (prefers-reduced-motion:reduce){.nw-b,.nw.on .nw-b{transition:none;opacity:1;transform:none}.nw-bg,.nw.on .nw-bg{transition:none;transform:none}}
+@media (max-width:720px){.nw{place-items:start center}.nw-in{gap:16px;padding-top:34px}.nw-row{grid-template-columns:1fr;gap:14px}.nw-pic{aspect-ratio:16/9}.nw-sub{font-size:13px;letter-spacing:.3em}}
+@media (prefers-reduced-motion:reduce){.nw-p,.nw.on .nw-p,.nw-top,.nw.on .nw-top{transition:none;opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pulse::after{animation:none}}
 </style>
 </head>
@@ -4796,21 +4802,25 @@ const NEWS = [
   { id: 'paw', href: 'paw-thread.html', img: 'assets/paw-thread/keychain-poster.jpg', logo: 'PAW <em>&amp;</em> THREAD', sub2: { zh: '', en: '' },
     meta: { zh: '宠物定制品牌 · Shopify 独立站 · 美国 / 加拿大', en: 'Pet brand · Shopify store · US / Canada' },
     sum: { zh: '把你家宠物的肖像和名字，做成卫衣、钥匙扣、包挂和纪念用品。', en: 'Your pet’s portrait and name on sweatshirts, keychains, bag charms and keepsakes.' } },
-  { id: 'naval', href: 'naval/', img: null, logo: 'STEEL <em>SEAS</em>', sub2: { zh: '钢铁海战', en: '' },
+  { id: 'naval', href: 'naval/', img: null, tall: true, logo: 'STEEL <em>SEAS</em>', sub2: { zh: '钢铁海战', en: '' },
     meta: { zh: '3D 海战游戏 · 网页 · 建议用电脑', en: '3D naval game · web · best on a computer' },
     sum: { zh: '用方块和零件造一战、二战军舰，或者开着大和、衣阿华、俾斯麦这些名舰出海对战。', en: 'Build a First or Second World War warship from blocks and parts, or take Yamato, Iowa or Bismarck to sea and fight.' } },
 ];
 const newsEl = document.getElementById('newsOv');
 function buildNews() { const zh = lang === 'zh';
-  newsEl.setAttribute('aria-label', zh ? '新动态' : 'News');
-  newsEl.innerHTML = `<div class="nw-in"><div class="nw-hd"><span><b class="pulse"></b>INCOMING TRANSMISSION <i>//</i> <em>${zh ? '新动态' : 'NEWS'}</em></span><button class="nw-x" type="button" data-nwclose>[ ESC ] ${zh ? '关闭' : 'CLOSE'} ✕</button></div>`
-    + NEWS.map((n, i) => `<article class="nw-b nw-${n.id}" style="--d:${0.12 + i * 0.14}s"><span class="nw-bg" style="background-image:url('${n.img || IMG.naval}')"></span><i class="brk tl"></i><i class="brk tr"></i><i class="brk bl"></i><i class="brk br"></i>`
-      + `<div class="nw-c"><span class="nw-k"><span class="nw-no">0${i + 1}</span>COMING SOON<span class="nw-zh">${zh ? ' · 即将上线' : ''}</span></span>`
-      + `<a class="nw-logo" href="${n.href}${lang === 'en' && n.id === 'paw' ? '?lang=en' : ''}" data-cur="go"><span class="nw-l">${n.logo}</span>${n.sub2[lang] ? `<span class="nw-l2">${n.sub2[lang]}</span>` : ''}<span class="nw-go">${n.id === 'paw' ? (zh ? '查看项目' : 'View project') : (zh ? '抢先试玩' : 'Play the preview')} <u aria-hidden="true">→</u></span></a>`
-      + `<p class="nw-s">${n.sum[lang]}</p><span class="nw-m">${n.meta[lang]}</span></div></article>`).join('')
-    + `<p class="nw-ft">${zh ? '点横幅上的名字进入 · 点其他任何地方回到首页' : 'Click a name to go in · click anywhere else to return'}</p></div>`; }
+  newsEl.setAttribute('aria-label', zh ? '即将上线' : 'Coming soon');
+  newsEl.innerHTML = `<div class="nw-in"><button class="nw-x" type="button" data-nwclose aria-label="${zh ? '关闭' : 'Close'}">ESC ✕</button>`
+    + `<div class="nw-top"><span class="nw-k"><b class="pulse"></b>NEWS <i>//</i> ${zh ? '新动态' : 'TRANSMISSION'}</span><canvas class="nw-title" width="1" height="1" aria-label="COMING SOON" role="img"></canvas><span class="nw-sub">${zh ? '两个正在做的新项目' : 'Two new projects on the way'}</span></div>`
+    + `<div class="nw-row">` + NEWS.map((n, i) => `<article class="nw-p nw-${n.id}" style="--d:${0.25 + i * 0.14}s"><div class="nw-pic"><img src="${n.img || IMG.navalP}" alt="" loading="lazy"><span class="nw-no">0${i + 1}</span><span class="nw-soon">COMING SOON</span></div>`
+      + `<div class="nw-c"><a class="nw-logo" href="${n.href}${lang === 'en' && n.id === 'paw' ? '?lang=en' : ''}"><span class="nw-l">${n.logo}</span>${n.sub2[lang] ? `<span class="nw-l2">${n.sub2[lang]}</span>` : ''}</a>`
+      + `<p class="nw-s">${n.sum[lang]}</p><span class="nw-m">${n.meta[lang]}</span>`
+      + `<a class="nw-go" href="${n.href}${lang === 'en' && n.id === 'paw' ? '?lang=en' : ''}">${n.id === 'paw' ? (zh ? '查看项目' : 'View project') : (zh ? '抢先试玩' : 'Play the preview')} <u aria-hidden="true">→</u></a></div><i class="brk tl"></i><i class="brk br"></i></article>`).join('') + `</div>`
+    + `<p class="nw-ft">${zh ? '点名字或按钮进入 · 点其他任何地方回到首页' : 'Click a name or button to go in · click anywhere else to return'}</p></div>`;
+  // the heading, set in the site's own blocky pixel letters
+  const cv = newsEl.querySelector('.nw-title'), word = 'COMING SOON', px = narrow ? 6 : 9, g = cv.getContext('2d'); cv.width = (word.length * 4 - 1) * px; cv.height = 5 * px;
+  [...word].forEach((ch, k) => { const q = F35[ch]; if (!q) return; for (let b = 0; b < 15; b++) if (q[b] === '1') { g.fillStyle = k > 6 ? '#F2A65A' : '#EDE6D3'; g.fillRect((k * 4 + b % 3) * px, ((b / 3) | 0) * px, px - 1, px - 1); } }); }
 function setNews(open) { if (open === newsEl.classList.contains('on')) return; newsEl.classList.toggle('on', open); newsEl.inert = !open; if (open) { UI.sheet(true); const x = newsEl.querySelector('.nw-x'); if (x) x.focus({ preventScroll: true }); } else UI.sheet(false); }
-newsEl.addEventListener('click', (e) => { if (e.target.closest('.nw-logo')) return; setNews(false); });
+newsEl.addEventListener('click', (e) => { if (e.target.closest('.nw-logo,.nw-go')) return; setNews(false); });
 document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-newsopen]')) setNews(true); });
 let newsShown = false; function newsAuto() { if (newsShown) return; newsShown = true; let seen = false; try { seen = sessionStorage.getItem('ip-news') === '1'; sessionStorage.setItem('ip-news', '1'); } catch (e) {} if (!seen && !sv.id && !cityMode && !/[?&]nonews\b/.test(location.search)) setTimeout(() => { if (!sv.id && !cityMode) setNews(true); }, 900); }
 function buildIndex() {
