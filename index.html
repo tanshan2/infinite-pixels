@@ -510,6 +510,23 @@ button{font:inherit;color:inherit}
   #indexList{padding:12px;gap:12px!important;grid-template-rows:170px 1fr}
   .nc-hd,.nc-ft{padding:0 14px}
 }
+
+/* the news card under the title on the opening view: a picture, what it is, and the way in */
+.news{position:relative;display:grid;grid-template-columns:76px 1fr;grid-template-areas:"pic k" "pic t" "pic s" "pic go";column-gap:16px;row-gap:3px;align-items:start;max-width:460px;margin-top:8px;padding:12px 16px 12px 12px;border:1px solid rgba(242,166,90,.45);background:linear-gradient(100deg,rgba(242,166,90,.14),rgba(6,12,15,.78) 60%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ivory);text-decoration:none;pointer-events:auto;transition:border-color .3s,background .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.news:hover,.news:focus-visible{border-color:var(--ember);transform:translateX(3px)}
+.news:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+.news .brk{border-color:var(--ember)}
+.news-pic{grid-area:pic;display:block;width:76px;height:95px;overflow:hidden;border:1px solid rgba(237,230,211,.18)}
+.news-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.news:hover .news-pic img{transform:scale(1.06)}
+.news-k{grid-area:k;display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:10px;letter-spacing:.18em;color:var(--ember)}
+.pulse{position:relative;flex:none;width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 8px var(--ember)}
+.pulse::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--ember);opacity:0;animation:npulse 2.2s ease-out infinite}
+@keyframes npulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.news-t{grid-area:t;font-family:var(--f-serif);font-weight:700;font-size:19px;letter-spacing:.08em;line-height:1.25}.news-t em{font-style:normal;color:var(--ember)}
+.news-s{grid-area:s;font-size:12.5px;line-height:1.65;color:#CFC8B6;letter-spacing:.02em;text-wrap:pretty}
+.news-go{grid-area:go;margin-top:4px;font-size:12px;letter-spacing:.14em;color:var(--ember);white-space:nowrap}.news-go u{text-decoration:none;display:inline-block;transition:transform .3s}.news:hover .news-go u{transform:translateX(4px)}
+.cap{z-index:3}.cap.center .news{background:linear-gradient(100deg,#1E1710,#0B1013 60%);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 10px 30px rgba(0,0,0,.6);align-self:center;grid-template-columns:64px 1fr;max-width:min(400px,calc(100vw - 32px));padding:10px 12px 10px 10px;text-align:left}.cap.center .news-pic{width:64px;height:80px}.cap.center .news-t{font-size:16px}.cap.center .news-s{font-size:11.5px;line-height:1.5}.cap.center .news-k{font-size:9px;letter-spacing:.12em}
+@media (prefers-reduced-motion:reduce){.pulse::after{animation:none}}
 </style>
 </head>
 <body>
@@ -4645,7 +4662,7 @@ function drawSatView(dt) {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const markerEls = []; let capEl = null, tagEls = [];
 function buildMarkers() {
-  markersEl.innerHTML = `<div class="cap" id="cap"><div><button class="byline" type="button" data-node="moon" data-cur="view" aria-label="${CV.name} · ${name(MOON_NODE)}"><i></i><em>BY</em><b>${CV.name}</b><span>${name(MOON_NODE)} <u aria-hidden="true">→</u></span></button><span class="tagline">${t('tag')}</span><p>${t('intro')}</p></div></div>` + '<span class="tag"></span>'.repeat(8); capEl = markersEl.firstChild; tagEls = [...markersEl.querySelectorAll('.tag')].map((el) => ({ el, on: false, text: '' })); markerEls.length = 0;
+  markersEl.innerHTML = `<div class="cap" id="cap"><div><button class="byline" type="button" data-node="moon" data-cur="view" aria-label="${CV.name} · ${name(MOON_NODE)}"><i></i><em>BY</em><b>${CV.name}</b><span>${name(MOON_NODE)} <u aria-hidden="true">→</u></span></button><span class="tagline">${t('tag')}</span><p>${t('intro')}</p>${newsHTML()}</div></div>` + '<span class="tag"></span>'.repeat(8); capEl = markersEl.firstChild; tagEls = [...markersEl.querySelectorAll('.tag')].map((el) => ({ el, on: false, text: '' })); markerEls.length = 0;
   ALL.forEach((n) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'marker'; b.dataset.node = n.id; b.dataset.type = n.type === 'city' ? 'city' : 'sat'; b.dataset.cur = n.type === 'city' ? 'go' : 'view';
     b.innerHTML = `<i class="dot"></i><span class="nm">${esc(name(n))}</span><span class="sub">${n.type === 'city' ? n.tlat + ' ' + n.tlon : ''}</span>`;
@@ -4747,6 +4764,14 @@ function ncItems() {
   out.push({ id: 'moon', kind: 'moon', code: 'LUNA', n: MOON_NODE });
   return out;
 }
+// news on the opening view: the newest project, not yet open, one click from the title
+function newsHTML() { const zh = lang === 'zh';
+  return `<a class="news" href="paw-thread.html${zh ? '' : '?lang=en'}" aria-label="${zh ? '新项目即将上线：PAW & THREAD 宠物定制品牌，查看项目' : 'New project coming soon: PAW & THREAD, a personalised pet brand. View the project'}"><i class="brk tl"></i><i class="brk br"></i>`
+    + `<span class="news-pic"><img src="assets/paw-thread/keychain-poster.jpg" alt="" width="832" height="1040" loading="lazy"></span>`
+    + `<span class="news-k"><b class="pulse"></b>${zh ? 'NEWS · 新项目即将上线' : 'NEWS · NEW PROJECT, COMING SOON'}</span>`
+    + `<span class="news-t">PAW <em>&amp;</em> THREAD</span>`
+    + `<span class="news-s">${zh ? '我正在做的宠物定制品牌：把你家宠物的肖像和名字，做成卫衣、钥匙扣、包挂和纪念用品。' : 'A pet brand I am building: your pet’s portrait and name on sweatshirts, keychains, bag charms and keepsakes.'}</span>`
+    + `<span class="news-go">${zh ? '查看项目' : 'View the project'} <u aria-hidden="true">→</u></span></a>`; }
 function buildIndex() {
   NC.items = ncItems(); const zh = lang === 'zh';
   const row = (it, i) => `<button class="row nc-r${i === NC.sel ? ' on' : ''}" type="button" data-node="${it.id}" data-i="${i}"><span class="c">${it.code}</span><span class="nm">${esc(it.kind === 'home' ? t('ncHome') : name(it.n))}${zh && it.n ? `<span class="en">${esc(it.n.en)}</span>` : ''}</span><span class="d"${it.kind === 'city' ? ` data-dist="${it.id}"` : ''}>${it.kind === 'sat' ? it.n.rho.toFixed(2) + 'R' : it.kind === 'moon' ? '60R' : it.kind === 'home' ? '⌂' : ''}</span></button>`;
@@ -4838,7 +4863,7 @@ stage.addEventListener('pointerdown', (e) => {
   if (launch && !launch.done && launch.t > 0.3 && !launch.skip) { launch.skip = true; if (launch.snd) launch.snd.stop(0.12); sfxWhoosh(); } // in a hurry: the flight runs fast-forward, and its sound gives way to a rush of air
   ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); setPointer(e);
   if (ptrs.size === 1) {
-    const onUI = !!e.target.closest('button'), [x, y] = local(e);
+    const onUI = !!e.target.closest('button,a'), [x, y] = local(e);
     const painting = paintMode && !spaceDown && e.button === 0 && !onUI && !!unproject(x, y);
     drag = { x: e.clientX, y: e.clientY, moved: 0, t: performance.now(), t0: performance.now(), painting, onUI, type: e.pointerType, pan: !G || e.button === 2 || e.button === 1 || e.shiftKey };
     if (painting) { lastCell = null; paintAt(x, y); touchUser(); } else { stopFlight(); vLon = vLat = vYaw = 0; }
