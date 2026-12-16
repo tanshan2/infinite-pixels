@@ -1607,6 +1607,7 @@ const SATS = [
   { id: 'visual', type: 'sat', zh: '视觉作品', en: 'Visual Works', rho: 1.52, inc: rad(10), node: rad(95), w: -0.046, ph: 2.19 },
   { id: 'contact', type: 'contact', zh: '联系', en: 'Contact', rho: 1.42, inc: rad(-66), node: rad(200), w: 0.058, ph: 2.11 },
   { id: 'apps', type: 'sat', zh: '应用', en: 'Apps', rho: 1.33, inc: rad(-14), node: rad(60), w: -0.058, ph: 0.9 }, // last, so the number keys keep the six above
+  { id: 'kpop', type: 'sat', zh: 'K-pop', en: 'K-pop', rho: 1.49, inc: rad(40), node: rad(170), w: 0.049, ph: 1.6 },
 ];
 const ALL = [...CITIES, ...SATS];
 const byId = Object.fromEntries(ALL.map((n) => [n.id, n]));
@@ -1863,6 +1864,7 @@ const SAT_TYPES = {
   prototype: ['.......................', '...............AAAAA...', '..............AWWAAAA..', '..............AWWAAAa..', '...........SSSAAAAAAa..', '....SSSSSSS...AAAAEAa..', 'SSSS.........SAAAAAaa..', '..........SSS..Aaaaa...', '.......SSS....S.S......', '....SSS.....SS..S......', '..SS.......S...S.......', '..........S...S........', '........SS....S........', '.......S.....S.........'],
   tools: ['LLL.LLL.........LLL.LLL', 'PpP.PpP...WWW...PpP.PpP', 'PpP.PpP...AAa...PpP.PpP', 'PpP.PpP.G.Aka...PpP.PpP', 'PpP.PpP.G.AAa...PpP.PpP', '.S...S..WWWWWWW..S...S.', 'SSSSSSSSAkAEAkASSSSSSSS', '.S...S..aaaaaaa..S...S.', 'LLL.LLL...AAa.G.LLL.LLL', 'PpP.PpP...Aka.G.PpP.PpP', 'PpP.PpP...AAa...PpP.PpP', 'PpP.PpP...aaa...PpP.PpP', 'PpP.PpP.........PpP.PpP'],
   visual: ['......LLLLLLL..........', '......PpPpPpP..........', '......PpPpPpP......WWW.', 'E........S........AAA..', 'S.WWWWWWWWWWWWWWWaa....', '.SGGGGGAAAAaAAAAAkL....', '..GGkGGAAAAaAAAAAkc....', '..GGkGGAAAAaAAAAAkP....', '..GGGGGAAAAaAAAAAkP....', '..gggggaaaaaaaaaaaa....', '.........S.............', '......LLLLLLL..........', '......PpPpPpP..........', '......PpPpPpP..........'],
+  kpop: ['..........WEW..........', '...........S...........', '...........S...........', '.......AAAAAAAAA.......', 'LLLL...AkkkkkkkA...LLLL', 'PpPp...AkRkkGkkA...PpPp', 'ppppSSSAkkkckkkASSSpppp', 'PpPp...AkkGkkRkA...PpPp', 'PpPp...AkkkkkkkA...PpPp', '.......AAAAAAAAA.......', '.......a.aaaaa.a.......'],
   apps: ['...........E...........', '...........S...........', '........AAAAAAA........', 'LLLLL...AkkkkkA...LLLLL', 'PpPpP...AkRkGkA...PpPpP', 'pppppSSSAkkkkkASSSppppp', 'PpPpP...AkckEkA...PpPpP', 'PpPpP...AkkkkkA...PpPpP', '........AkGkRkA........', '........AkkkkkA........', '........AAAWAAA........', '........aaaaaaa........'],
   contact: ['.........eeeee.........', '........e.....e........', '.......e..eee..e.......', '.........e...e.........', '.....D.....E.....D.....', '.....DD....S....DD.....', '......DDdddSdddDD......', '........DDDDDDD........', '...........S...........', 'LLLLLLL..WWWWW..LLLLLLL', 'PpPpPpP..GGGGg..PpPpPpP', 'pppppppSSGkcGgSSppppppp', 'PpPpPpP..GGGGg..PpPpPpP', 'PpPpPpP..ggggg..PpPpPpP', '...........S...........'],
 };
@@ -2203,6 +2205,7 @@ const SAT_VIEW = {
   tools: { info: [8, 3, 7, 7], slots: [[4, 0, 3, 5], [16, 0, 3, 5]] },
   visual: { info: [2, 4, 5, 6], slots: [[7.2, 4.3, 3.6, 5.4], [12.2, 4.3, 4.6, 5.4]] },
   apps: { info: [9, 3, 5, 7], slots: [[0, 3, 5, 5], [18, 3, 5, 5]] },
+  kpop: { info: [8, 4, 7, 5], slots: [[0, 4, 4, 5], [19, 4, 4, 5]] },
   contact: { info: [8.6, 8.6, 5.8, 5.8], slots: [[0, 9, 7, 5], [16, 9, 7, 5]], box: [0, 3.4, 23, 11.8] }, // the radio waves above the dish may run off the top
 };
 /* ---------- inside a satellite: a room, drawn pixel by pixel, where the work is part of the furniture ---------- */
@@ -3022,6 +3025,103 @@ function buildAppsHi() {
   c.putImageData(im, 0, 0); return cv;
 }
 SAT_HI.apps = { w: 240, h: 124, build: buildAppsHi, cv: null, info: [86, 36, 68, 42], slots: [], lights: [[118, 6, 4, 4, '#FFF1CF', 'blink'], [98, 82, 8, 8, '#FF8A7A', 'pulse'], [112, 116, 16, 1, '#F2A65A', 'flick']] };
+/* ---------- the K-pop satellite: a stage in orbit outside, a K-pop hall inside — the stage and its LED wall, a fan wall of albums and lightsticks, a screening room, a lounge ---------- */
+const KP_COL = ['#FF7AA8', '#B48EE0', '#62BDDD', '#F3D27A', '#5FD3A2', '#FF8A7A', '#EDE6D3'];
+function buildRoomKpop() {
+  const kit = roomKit(), { W, c, R, disk, line, M } = kit;
+  const K = { wall: '#251C34', wall2: '#1D162A', seam: '#160F20', hi: '#33284A', trim: '#4A3A63', ceil: '#120E1A', beam: '#1A1426', floor: '#1C1626', fline: '#120E1A', stage: '#2C2340', stageHi: '#5A4878', cab: '#15111D', cab2: '#2A2236', seat: '#6A1E34', seat2: '#4E1426', seatHi: '#8A2E48', curt: '#7A1E3A', curt2: '#5A142A', shelf: '#7A5A45', shelf2: '#5A4032', bag: '#E07AA0', bag2: '#B05A7E' };
+  // ---- the shell: a dark violet hall, panelled below, a lighting truss above, a floor of plates
+  R(0, 0, W, 180, K.wall); R(0, 0, W, 18, K.ceil); for (let x = 0; x < W; x += 40) R(x, 0, 3, 18, K.beam); R(0, 16, W, 2, K.beam);
+  R(0, 104, W, 24, K.wall2); R(0, 103, W, 1, K.trim); for (let x = 10; x < W; x += 30) { R(x, 107, 1, 15, K.seam); R(x + 1, 107, 1, 15, K.hi); } R(0, 124, W, 4, K.beam); R(0, 124, W, 1, K.trim);
+  R(0, 128, W, 52, K.floor); const FY = [128, 131, 135, 140, 147, 156, 167, 180]; for (let i = 0; i < 7; i++) { R(0, FY[i], W, 1, K.fline); for (let x = i % 2 ? 16 : 0; x < W; x += 32) R(x, FY[i] + 1, 1, FY[i + 1] - FY[i] - 1, K.fline); }
+  // ---- the stage: a truss of lights, the LED wall (the MV plays on it), speaker stacks, the platform with its sign
+  R(8, 19, 222, 3, M.m4); R(8, 19, 222, 1, M.m3); R(8, 24, 222, 1, M.m4); for (let x = 8; x < 228; x += 6) line(x, 21, x + 3, 24, M.m4);
+  for (const x of [24, 62, 172, 210]) { R(x - 3, 25, 7, 5, M.m4); R(x - 3, 25, 7, 1, M.m3); R(x - 2, 30, 5, 1, M.k); }
+  R(40, 30, 152, 89, M.k); R(41, 31, 150, 87, '#2A2238'); R(43, 33, 146, 83, M.k); // the LED wall's frame: its picture goes on after the light
+  for (const x0 of [12, 200]) { R(x0, 62, 24, 56, K.cab); R(x0, 62, 24, 1, K.cab2); for (const [cy, r] of [[72, 6], [90, 8], [108, 6]]) { disk(x0 + 12, cy, r, K.cab2); disk(x0 + 12, cy, r - 2, '#0B0910'); disk(x0 + 12, cy, 1, K.cab2); } }
+  R(8, 118, 222, 10, K.stage); R(8, 118, 222, 1, K.stageHi); R(8, 127, 222, 1, K.cab); R(96, 120, 42, 7, M.k); text35(c, 'K-POP', 107, 121, '#5A3A50');
+  kit.hatch(236);
+  // ---- the fan wall: shelves of albums, a big photocard frame, a counter of lightsticks
+  for (const y of [44, 66, 88]) { R(298, y, 126, 3, K.shelf); R(298, y, 126, 1, '#9A7C64'); R(298, y + 3, 126, 1, K.shelf2); for (const x of [300, 420]) R(x, y + 3, 2, 3, K.shelf2); }
+  for (let s = 0; s < 3; s++) for (let i = 0; i < 9; i++) { if (hash2(i, s * 5 + 2) < 0.12) continue; const x = 302 + i * 13 + (s === 1 ? 3 : 0), h = 13 + ((hash2(i, s + 7) * 6) | 0), y = [44, 66, 88][s] - h, col = KP_COL[(hash2(i, s * 3 + 11) * KP_COL.length) | 0];
+    if (hash2(i, s + 21) > 0.75) { R(x, y + h - 11, 11, 11, col); R(x, y + h - 11, 11, 1, 'rgba(255,255,255,.35)'); disk(x + 5, y + h - 6, 3, 'rgba(0,0,0,.25)'); } // an album face on
+    else { R(x, y, 4, h, col); R(x, y, 1, h, 'rgba(255,255,255,.3)'); R(x + 5, y + 2, 4, h - 2, KP_COL[(i + s + 2) % KP_COL.length]); R(x + 5, y + 2, 1, h - 2, 'rgba(255,255,255,.3)'); } } // spines
+  R(434, 26, 56, 78, '#F2D0DE'); R(434, 26, 56, 1, '#FFF1F6'); R(489, 26, 1, 78, '#B8909E'); R(434, 103, 56, 1, '#B8909E'); R(439, 31, 46, 68, '#C9A7B6'); // the photocard frame: its card goes on after the light
+  for (const [x, y, col] of [[426, 30, '#FF7AA8'], [494, 40, '#F3D27A'], [428, 84, '#B48EE0'], [495, 92, '#62BDDD']]) { R(x, y, 5, 4, col); R(x + 1, y + 1, 3, 1, '#F7F4EC'); } // stickers round it
+  R(296, 108, 214, 4, K.shelf); R(296, 108, 214, 1, '#9A7C64'); R(296, 112, 214, 16, K.shelf2); for (let x = 300; x < 510; x += 26) R(x, 114, 22, 12, '#4A3428');
+  for (let i = 0; i < 9; i++) { const x = 302 + i * 14; R(x, 96, 2, 12, '#2A2236'); R(x - 1, 104, 4, 4, '#3A3048'); disk(x + 1, 93, 3, '#3A3048'); } // lightsticks: their heads light up after
+  // ---- the screening room: curtains, the screen, rows of seats
+  R(566, 22, 180, 4, K.curt2); for (let x = 566; x < 746; x += 6) R(x, 26, 4, 3, K.curt);
+  for (const [x0, d] of [[566, 1], [728, -1]]) for (let i = 0; i < 18; i++) { const x = x0 + i, col = (i >> 1) % 2 ? K.curt : K.curt2; R(x, 26, 1, 98 - Math.round(Math.abs(Math.sin((d > 0 ? i : 17 - i) * 0.35)) * 4), col); }
+  R(588, 28, 132, 76, M.k); R(589, 29, 130, 74, '#1A1A20'); // the screen's frame: its film goes on after the light
+  for (const [y, n, x0] of [[110, 12, 586], [120, 13, 578]]) for (let i = 0; i < n; i++) { const x = x0 + i * 12; R(x, y, 10, 8, K.seat); R(x, y, 10, 1, K.seatHi); R(x, y + 8, 10, 3, K.seat2); R(x - 1, y + 3, 1, 8, K.seat2); }
+  // ---- the lounge: a porthole, an MV poster, a beanbag and a boombox
+  disk(806, 60, 24, M.m3); disk(806, 60, 23, M.m2); for (let y = -23; y <= 0; y++) { const hw = Math.round(Math.sqrt(529 - y * y)); R(806 - hw, 60 + y, Math.max(1, Math.round(hw * 0.5)), 1, M.m1); } disk(806, 60, 21, M.m4); disk(806, 60, 19, M.k);
+  R(846, 30, 44, 60, '#B48EE0'); R(846, 30, 44, 1, '#D6B8F2'); R(848, 32, 40, 56, '#1D162A'); text35(c, 'MV', 864, 40, '#EDE6D3'); R(854, 50, 28, 1, '#B48EE0'); text35(c, 'ON AIR', 856, 56, '#FF7AA8'); for (let i = 0; i < 7; i++) R(855 + i * 4, 82 - ((hash2(i, 3) * 14) | 0), 2, ((hash2(i, 3) * 14) | 0) + 1, '#62BDDD');
+  disk(866, 120, 11, K.bag2); disk(866, 118, 10, K.bag); R(858, 112, 6, 2, '#F0A0C0'); R(855, 128, 23, 2, '#140F1C');
+  R(900, 112, 40, 16, '#2A2236'); R(900, 112, 40, 1, '#4A3B62'); R(910, 106, 20, 2, M.m3); R(910, 106, 1, 6, M.m3); R(929, 106, 1, 6, M.m3); for (const cx of [908, 932]) { disk(cx, 120, 5, '#15111D'); disk(cx, 120, 2, '#3A3048'); } R(915, 115, 10, 9, '#0B0910');
+  // ---- the lamps
+  kit.bake([[116, 74, 110, 0.55, 190, 140, 255, 5, 0.7], [24, 40, 60, 0.4, 255, 122, 168, 4, 0.6], [210, 40, 60, 0.4, 98, 189, 221, 4, 0.6], [116, 122, 90, 0.35, 255, 122, 168, 4, 0.5], [259, 40, 40, 0.3, 95, 211, 162],
+    [360, 40, 90, 0.45, 255, 226, 190], [462, 60, 60, 0.4, 255, 190, 220, 3, 0.6], [400, 96, 90, 0.4, 180, 142, 224, 4, 0.6],
+    [654, 66, 110, 0.5, 140, 170, 230, 5, 0.6], [654, 118, 80, 0.25, 255, 236, 200], [806, 60, 46, 0.28, 110, 190, 230],
+    [868, 56, 60, 0.45, 180, 142, 224, 4, 0.7], [910, 100, 60, 0.3, 255, 214, 160]], 0.34);
+  // ---- things that give off light themselves
+  kit.hatchGlow(236); text35(c, 'K-POP', 107, 121, '#FF7AA8');
+  for (let i = 0; i < 9; i++) disk(302 + i * 14 + 1, 93, 3, KP_COL[i % 5]);
+  kit.screen(IMGEL.aespa, [44, 34, 144, 81]); kit.screen(IMGEL.p, [440, 32, 44, 66]); kit.screen(IMGEL.l, [590, 30, 128, 72], true);
+  return kit.cv;
+}
+function dynKpop(g, R, tt) {
+  const disk = (cx, cy, r, col) => { for (let y = -r; y <= r; y++) { const hw = Math.round(Math.sqrt(Math.max(0, (r + 0.4) * (r + 0.4) - y * y)) - 0.4); R(cx - hw, cy + y, hw * 2 + 1, 1, col); } };
+  portholeEarth(g, 806, 60, 19, tt);
+  const beat = reduced ? 0 : (tt * 2) % 1, hit = beat < 0.14; // two beats a second
+  // the truss lights: four beams sweeping the stage, each its own colour
+  if (!reduced) { g.globalAlpha = 0.13; [[24, '#FF7AA8', 0], [62, '#B48EE0', 1.7], [172, '#62BDDD', 3.1], [210, '#F3D27A', 4.4]].forEach(([x, col, p]) => { const sw = Math.sin(tt * 0.8 + p) * 34; for (let y = 31; y < 118; y++) { const k = (y - 31) / 87, cx = Math.round(x + sw * k), hw = Math.round(1 + k * 9); R(cx - hw, y, hw * 2 + 1, 1, col); } }); g.globalAlpha = 1; }
+  for (const [x, col] of [[24, '#FF7AA8'], [62, '#B48EE0'], [172, '#62BDDD'], [210, '#F3D27A']]) R(x - 2, 30, 5, 1, col);
+  // the speaker cones thump on the beat
+  for (const x0 of [12, 200]) for (const [cy, r] of [[72, 6], [90, 8], [108, 6]]) { disk(x0 + 12, cy, r - (hit ? 1 : 2), '#0B0910'); disk(x0 + 12, cy, hit ? 2 : 1, '#3A3048'); }
+  // the platform's edge: a running strip of colour
+  for (let x = 10; x < 228; x += 4) { if (x > 94 && x < 140) continue; R(x, 126, 3, 1, KP_COL[(((x >> 2) + Math.floor(tt * 8)) % 5 + 5) % 5]); }
+  // the lightsticks: a wave of light passing along the counter
+  for (let i = 0; i < 9; i++) { const k = reduced ? 0.6 : 0.5 + 0.5 * Math.sin(tt * 3 - i * 0.6); if (k > 0.7) { g.globalAlpha = (k - 0.7) / 0.3 * 0.7; disk(303 + i * 14, 93, 4, '#FFF1F6'); g.globalAlpha = 1; } }
+  // the boombox's level bars, and the poster's
+  for (let i = 0; i < 4; i++) { const h = reduced ? 4 : 1 + Math.round((0.5 + 0.5 * Math.sin(tt * (5 + i) + i * 2)) * 7); R(916 + i * 2, 123 - h, 1, h, h > 6 ? '#FF7AA8' : '#5FD3A2'); }
+  // the film's light flickers over the seats
+  if (!reduced) { g.globalAlpha = 0.06 + 0.04 * Math.sin(tt * 7) * Math.sin(tt * 3.3); R(578, 106, 160, 22, '#BFD9F5'); g.globalAlpha = 1; }
+  // adrift: music notes rising from the stage and the boombox
+  for (let n = 0; n < 5; n++) { const p = reduced ? 0.4 : ((tt * 0.12 + n * 0.21) % 1), x = Math.round((n < 3 ? 60 + n * 55 : 900 + (n - 3) * 26) + Math.sin(tt * 1.3 + n) * 4), y = Math.round((n < 3 ? 60 : 104) - p * 46), col = KP_COL[n % 5];
+    if (p > 0.85 && !reduced) g.globalAlpha = (1 - p) / 0.15; R(x, y, 2, 2, col); R(x + 1, y - 5, 1, 5, col); R(x + 2, y - 5, 2, 1, col); g.globalAlpha = 1; }
+}
+ROOMS.kpop = { build: buildRoomKpop, dyn: dynKpop, base: null, home: 140, start: 116,
+  lead: { zh: '这里放 K-pop 相关的内容和 MV。舞台的大屏上是我正在做的 aespa《Sun and Moon》同人 MV 的概念图。应援墙上的小卡相框和放映厅的银幕还是展位样例，之后会放更多 MV。', en: 'K-pop content and music videos go here. On the stage’s LED wall: the concept art for my fan MV of aespa’s “Sun and Moon”, still being made. The photocard frame on the fan wall and the screen in the screening room are still sample slots, for more MVs to come.' },
+  secs: [[116, '舞台', 'Stage'], [404, '应援墙', 'Fan wall'], [654, '放映厅', 'Screening room'], [870, '休息区', 'Lounge']],
+  hots: [{ id: 'w1', i: 1, work: WORKS.aespa, rect: [38, 28, 156, 92], screen: [44, 34, 144, 81], tag: [116, 27] }, { id: 'w2', i: 2, img: 'p', rect: [432, 24, 60, 82], screen: [440, 32, 44, 66], tag: [462, 23] },
+    { id: 'w3', i: 3, img: 'l', rect: [584, 24, 140, 84], screen: [590, 30, 128, 72], tag: [654, 23] }, { id: 'exit', rect: [234, 34, 50, 96], tag: [259, 33] }] };
+// the satellite itself, at ten times the detail: a stage in orbit — an LED wall for a body, speaker arrays for wings, a lightstick for a mast; we go in through the wall
+function buildKpopHi() {
+  const W = 240, H = 124, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  const K = { hi: '#F2F3EE', a: '#D5DAD5', b: '#B7BFBB', d: '#8E9895', k: '#0B0E11', bez: '#1A1626', bez2: '#2F2842', scr: '#0A0810', fr: '#9AA39E', frh: '#C9CFCA', frd: '#6E7875', cab: '#231C30', cab2: '#3A3050', cone: '#0E0B14', em: '#F2A65A', pink: '#FF7AA8', pinkL: '#FFC2D8' };
+  const R = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
+  const disk = (cx, cy, r, col) => { for (let y = -r; y <= r; y++) { const hw = Math.round(Math.sqrt(Math.max(0, (r + 0.4) * (r + 0.4) - y * y)) - 0.4); R(cx - hw, cy + y, hw * 2 + 1, 1, col); } };
+  // the wings: speaker arrays in frames, two rows of cones each
+  const wing = (x0) => { R(x0, 40, 60, 44, K.fr); R(x0, 40, 60, 1, K.frh); R(x0, 40, 1, 44, K.frh); R(x0 + 59, 40, 1, 44, K.frd); R(x0, 83, 60, 1, K.frd); R(x0 + 2, 42, 56, 40, K.cab);
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) { const cx = x0 + 11 + i * 19, cy = 52 + j * 20; disk(cx, cy, 8, K.cab2); disk(cx, cy, 6, K.cone); disk(cx, cy, 2, K.cab2); R(cx - 4, cy - 5, 2, 1, '#4A4060'); } };
+  wing(4); wing(176); for (const x of [64, 170]) { R(x, 58, 6, 1, K.frh); R(x, 66, 6, 1, K.fr); R(x, 59, 6, 7, '#3A444A'); }
+  // the mast: a lightstick, its glowing head on top
+  R(119, 12, 2, 16, K.fr); R(118, 22, 4, 6, K.frd); R(117, 26, 6, 2, K.fr); disk(120, 8, 6, '#C25A86'); disk(120, 8, 5, K.pink); disk(119, 7, 3, K.pinkL); R(117, 5, 2, 1, '#FFFFFF');
+  // the body: a slab of brushed metal holding the LED wall, a row of stage lights along its top
+  for (let y = 26; y < 98; y++) { const t = (y - 26) / 72, ins = y < 29 ? 29 - y : y > 94 ? y - 94 : 0; R(70 + ins, y, 100 - ins * 2, 1, t < 0.05 ? K.hi : t < 0.4 ? K.a : t < 0.8 ? K.b : K.d); }
+  for (let i = 0; i < 70; i++) R(72 + ((hash2(i, 13) * 94) | 0), 28 + ((hash2(i, 17) * 66) | 0), 3, 1, hash2(i, 15) > 0.5 ? K.hi : K.d);
+  R(73, 31, 94, 60, K.bez); R(74, 32, 92, 58, K.bez2); R(75, 33, 90, 56, K.scr);
+  [K.pink, '#B48EE0', '#62BDDD', '#F3D27A', '#5FD3A2'].forEach((col, i) => { const x = 82 + i * 17; R(x, 27, 6, 3, K.bez); R(x + 1, 28, 4, 1, col); });
+  // the name plate, and the thruster underneath
+  R(98, 98, 44, 8, K.bez); text35(c, 'K-POP', 110, 99, K.pinkL);
+  R(110, 106, 20, 3, K.d); R(110, 106, 20, 1, K.fr); for (let k = 0; k < 5; k++) R(115 - k, 109 + k, 10 + k * 2, 1, k % 2 ? '#4A555B' : '#3A444A'); R(112, 114, 16, 1, K.em);
+  const im = c.getImageData(0, 0, W, H), d = im.data, src = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) src[i] = d[i * 4 + 3] > 0 ? 1 : 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (src[i]) continue; if ((x > 0 && src[i - 1]) || (x < W - 1 && src[i + 1]) || (y > 0 && src[i - W]) || (y < H - 1 && src[i + W])) { d[i * 4] = 11; d[i * 4 + 1] = 14; d[i * 4 + 2] = 17; d[i * 4 + 3] = 240; } }
+  c.putImageData(im, 0, 0); return cv;
+}
+SAT_HI.kpop = { w: 240, h: 124, build: buildKpopHi, cv: null, info: [75, 33, 90, 56], slots: [], lights: [[117, 5, 6, 6, '#FFC2D8', 'pulse'], [83, 28, 4, 1, '#FF7AA8', 'blink'], [151, 28, 4, 1, '#5FD3A2', 'blink'], [112, 114, 16, 1, '#F2A65A', 'flick']] };
 
 /* ---------- the contact satellite: a relay with a pilot aboard — and the pilot is us. One fixed view, straight down at the console, which is the interface ---------- */
 function buildRoomContact() {
@@ -4499,6 +4599,7 @@ const UI = {
     if (id === 'game') uiSeq([74, 78, 81, 86], 0.06, 0.07, { type: 'square', vol: 0.022, at: 0.6 });
     else if (id === 'visual') uiSeq([81, 86, 90], 0.14, 0.7, { vol: 0.022, at: 0.6, att: 0.02 });
     else if (id === 'apps') uiSeq([86, 91, 95, 98], 0.07, 0.22, { vol: 0.02, at: 0.6, att: 0.01 }); // an app opening: a quick bright chime
+    else if (id === 'kpop') uiSeq([76, 81, 85, 88, 93], 0.09, 0.32, { vol: 0.02, at: 0.6, att: 0.01 }); // a stage cue: a bright rising arpeggio
     else if (id === 'featured') { uiTone(mtof(93), 0.9, { vol: 0.02, at: 0.6 }); uiTone(mtof(100), 0.7, { vol: 0.01, at: 0.66 }); }
     else if (id === 'prototype') for (let i = 0; i < 4; i++) { const f = 320 + Math.random() * 500; uiTone(f, 0.07, { to: f * 1.7, vol: 0.03, at: 0.6 + i * 0.11 }); }
     else if (id === 'contact') { uiSeq([88, 88], 0.16, 0.07, { type: 'square', vol: 0.02, at: 0.6 }); uiNoise(0.25, { f0: 2600, q: 0.4, vol: 0.014, at: 0.95 }); }
