@@ -1,8 +1,9 @@
 (() => {
   'use strict';
-
+  const macAvailable = true;
   const english = document.documentElement.lang === 'en';
   if (english) {
+    document.getElementById('macHelp').href = 'https://support.apple.com/en-us/102445';
     document.title = 'Supernova Music · aespa Silver Wing | Infinite Pixels';
     document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset.en; });
     document.querySelectorAll('[data-label]').forEach(el => el.setAttribute('aria-label', el.dataset.label));
@@ -10,6 +11,40 @@
     document.querySelector('.runtime').href = 'https://developer.microsoft.com/en-us/microsoft-edge/webview2/';
   }
   document.querySelector('.switch a[lang="' + document.documentElement.lang + '"]').setAttribute('aria-current','page');
+  // Choose the desktop build locally. iPadOS can report a Mac platform.
+  const platforms = Array.from(document.querySelectorAll('[data-platform]'));
+  const panels = document.querySelectorAll('[data-system]');
+  const device = navigator.userAgentData?.platform || navigator.platform || '';
+  const mobile = navigator.userAgentData?.mobile || /Android|Mobile|iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (/Mac/i.test(device) && navigator.maxTouchPoints > 1);
+  const preferMac = !mobile && /Mac/i.test(device);
+  const requested = new URLSearchParams(location.search).get('platform');
+  function choosePlatform(choice) {
+    const current = macAvailable && choice === 'mac' ? 'mac' : 'windows';
+    const release = 'https://github.com/tanshan2/infinite-pixels/releases/';
+    const tag = current === 'mac' ? 'supernova-music-mac-v1.1.0' : 'supernova-music-v1.1.0';
+    document.querySelector('.hash').href = release + 'download/' + tag + '/SHA256SUMS.txt';
+    document.querySelector('footer a').href = release + 'tag/' + tag;
+    platforms.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.platform === current)));
+    panels.forEach(panel => { panel.hidden = panel.dataset.system !== current; });
+    document.querySelectorAll('.switch a').forEach(link => {
+      const language = link.lang === 'en' ? 'en' : 'zh';
+      link.href = '?lang=' + language + (macAvailable ? '&platform=' + current : '');
+    });
+  }
+  if (macAvailable) {
+    document.querySelector('.platforms').hidden = false;
+    platforms.forEach(button => button.addEventListener('click', () => {
+      choosePlatform(button.dataset.platform);
+      const page = new URL(location.href);
+      page.searchParams.set('platform', button.dataset.platform);
+      history.replaceState(history.state, '', page);
+    }));
+  } else {
+    document.getElementById('macZip').removeAttribute('href');
+  }
+  choosePlatform(['mac', 'windows'].includes(requested) ? requested : preferMac ? 'mac' : 'windows');
+
   const previews = [
     ['正在播放 · 专辑合照与银色 æ', 'Now playing · Album photo and silver æ'],
     ['Whiplash · 金属飘带与专辑合照', 'Whiplash · Chrome ribbon and group portrait'],

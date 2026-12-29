@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090a10">
 <title>Supernova Music · aespa 银翼版 | Infinite Pixels</title>
-<meta name="description" content="下载 Supernova Music 1.1.0，体验 aespa 专辑画面、成员小卡、逐曲动效和悬浮桌面歌词。查看系统要求和 11 首切歌演示。">
+<meta name="description" content="下载 Supernova Music 1.1.0 Windows 标准版或 Mac 测试版，体验 aespa 专辑画面、成员小卡、逐曲动效和悬浮桌面歌词。观看 11 首切歌演示。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Supernova Music · aespa × QQ 音乐">
 <meta property="og:description" content="专辑换景、成员照片和桌面歌词 · Supernova Music 1.1.0">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://infinitepixels.studio/supernova-music/">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="music.css?v=110">
+<link rel="stylesheet" href="music.css?v=111">
 <script>if(new URLSearchParams(location.search).get('lang')==='en')document.documentElement.lang='en';</script>
 </head>
 <body data-track="0">
@@ -37,7 +37,11 @@
    <p class="intro" data-en="A desktop player for aespa fans. Switch songs to change the album scene, pick a member portrait and keep the lyrics above your other windows, lit in the album’s colours.">为 aespa 歌迷做的桌面播放器。切歌时，专辑合照和动效跟着换。点小卡看成员个人照，切到其他窗口时，悬浮歌词也会随专辑色逐句亮起。</p>
   </div>
   <div class="download" id="download">
-<div data-system="windows" id="windowsDownload">
+   <div class="platforms" role="group" aria-label="选择电脑系统" data-label="Choose a desktop platform" hidden>
+    <button type="button" data-platform="windows" aria-pressed="true" aria-controls="windowsDownload">Windows <small data-en="Standard">标准版</small></button>
+    <button type="button" data-platform="mac" aria-pressed="false" aria-controls="macDownload">Mac <small data-en="Beta">测试版</small></button>
+   </div>
+   <div data-system="windows" id="windowsDownload">
     <div class="buttons">
     <a id="setup" class="primary" href="https://github.com/tanshan2/infinite-pixels/releases/download/supernova-music-v1.1.0/SupernovaMusic-Windows-x64-Setup.msi">
      <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M0 0h9v9H0zm11 0h9v9h-9zM0 11h9v9H0zm11 0h9v9h-9z"/></svg>
@@ -47,7 +51,16 @@
     <p class="meta">v1.1.0 &nbsp;·&nbsp; Windows 10 / 11 x64</p>
     <p class="requirement" data-en="Requires QQ Music for Windows and WebView2. Both packages are unsigned.">需安装 QQ 音乐电脑版和 WebView2。安装版与免安装版均未签名。</p>
    </div>
-
+   <div data-system="mac" id="macDownload" hidden>
+    <div class="buttons">
+     <a id="macZip" class="primary" href="https://github.com/tanshan2/infinite-pixels/releases/download/supernova-music-mac-v1.1.0/SupernovaMusic-macOS-Universal.zip">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M1 20h22M12 7v7m-3-3 3 3 3-3"/></svg>
+      <span data-en="Download Mac beta · ZIP">下载 Mac 测试版 · ZIP</span>
+     </a>
+    </div>
+    <p class="meta">v1.1.0 &nbsp;·&nbsp; macOS 14+ &nbsp;·&nbsp; Apple silicon / Intel</p>
+    <p class="requirement"><span data-en="No Developer ID signature or Apple notarization. macOS may block the app.">测试版未经开发者 ID 签名和 Apple 公证，macOS 可能会阻止打开。</span> <a id="macHelp" href="https://support.apple.com/zh-cn/102445" data-en="Apple’s guide ↗">Apple 说明 ↗</a></p>
+   </div>
   </div>
   <figure>
    <div class="screen movie" id="movie">
@@ -101,12 +114,12 @@
   <details open>
    <summary data-en="How do I start listening?">第一次打开，怎么开始听歌？</summary>
    <p data-system="windows" data-en="Play a track in QQ Music for Windows using your own account. Run the MSI installer and open Supernova Music, or extract the entire ZIP and run SupernovaMusic.exe. Your playlists, membership and playback stay in QQ Music.">先用自己的账号在 QQ 音乐电脑版播放一首歌。安装版双击 MSI，安装后从桌面打开 Supernova Music。免安装版完整解压后运行 SupernovaMusic.exe。歌单、会员和播放都由原版 QQ 音乐管理。</p>
-
+   <p data-system="mac" hidden data-en="Extract the ZIP and open Supernova Music. Press ⌘O to choose a local audio file. To use QQ Music for Mac, choose a playlist and start playing in QQ Music, then select Connect QQ Music in Supernova Music.">解压 ZIP，打开 Supernova Music。按 ⌘O 选择本地音频。也可以先在 Mac 版 QQ 音乐里选好歌单、开始播放，再回到播放器点「连接 QQ 音乐」。</p>
   </details>
   <details open>
    <summary data-en="How do I show bilingual desktop lyrics?">怎么打开双语桌面歌词？</summary>
    <p data-system="windows" data-en="Turn on Desktop Lyrics and Translation in QQ Music first. In Supernova Music, open Customize → Desktop Lyrics and enable translation. A second line appears when QQ Music provides one. The QQ Music overlay moves out of view while Supernova displays it and returns when you turn off the overlay or quit.">先开启 QQ 音乐的「桌面歌词」和「翻译」，再到 Supernova Music 的「定制 → 桌面歌词」开启歌词和译文。歌曲有译文时会显示双语。接管显示期间，原版歌词窗会暂时移出屏幕。关闭悬浮歌词或退出播放器后，原版歌词窗会自动回到原位。</p>
-
+   <p data-system="mac" hidden data-en="Press ⌘L to load an LRC file for the current track. Lines with matching timestamps appear together. Press ⌘D to toggle desktop lyrics. If two sets appear, turn off QQ Music’s overlay manually.">按 ⌘L 导入当前歌曲的 LRC 歌词。原文和译文使用相同时间戳时可双语显示。按 ⌘D 开关悬浮歌词。Mac 测试版暂不自动隐藏原版歌词，出现两套时，请手动关闭 QQ 音乐的桌面歌词。</p>
    <p data-en="Drag the lyrics into place. Lock them to let clicks pass through to other apps. In Customize → Desktop Lyrics, unlock or reset the position and adjust the type size.">拖动歌词调整位置。锁定后，鼠标点击会穿透到下方窗口。回到「定制 → 桌面歌词」可以解锁、重置位置或调整字号。</p>
   </details>
   <details>
@@ -118,7 +131,10 @@
    <p data-en="This version targets QQ Music for Windows 21.11. Restore the main QQ Music window, exit compact mode and refresh the playlist or resync lyrics. Word timing is estimated. If the interface won’t load, check the Microsoft runtime below.">此版本按 QQ 音乐电脑版 21.11 适配。请展开原版主窗口，退出精简模式后刷新歌单，或在歌词页点「重同步」。逐词时间为估算值。界面无法加载时，请检查是否安装了以下微软运行时。</p>
    <a class="runtime" href="https://developer.microsoft.com/zh-cn/microsoft-edge/webview2/" target="_blank" rel="noopener noreferrer">Microsoft Edge WebView2 Runtime ↗</a>
   </details>
-
+  <details data-system="mac" hidden open>
+   <summary data-en="What does the Mac beta support?">Mac 测试版能同步哪些内容？</summary>
+   <p data-en="Accessibility permission is optional. Grant it to connect QQ Music for Mac. Supernova can use only the track information and playback controls that QQ Music makes available. Choose playlists in QQ Music. Support varies by client version. Local audio and LRC files work without this permission.">连接 Mac 版 QQ 音乐需要「辅助功能」权限，你可以选择是否授权。播放器只能同步 QQ 音乐提供的歌曲信息和播放控件，歌单仍需在 QQ 音乐中选择。不同客户端版本的支持情况会有差异。本地音频和 LRC 歌词无需此权限。</p>
+  </details>
  </div>
 </section>
 </main>
@@ -127,6 +143,6 @@
  <form method="dialog"><button class="exit" aria-label="关闭" data-label="Close" autofocus>×</button></form>
  <img id="large" alt="">
 </dialog>
-<script src="music.js?v=110"></script>
+<script src="music.js?v=111"></script>
 </body>
 </html>
