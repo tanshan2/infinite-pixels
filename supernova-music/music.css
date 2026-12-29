@@ -44,7 +44,13 @@ h1 img{width:100%;filter:drop-shadow(0 4px 20px #9182f22b)}
 h1 span{display:block;margin:6px 1% 0 0;text-transform:uppercase;text-align:right;font-size:clamp(12px,1vw,16px);letter-spacing:.71em;font-weight:500;line-height:1;color:#dad6f9}
 .intro{font-size:clamp(15px,1.09vw,17px);line-height:1.86;color:#cccde0;text-wrap:pretty}
 :lang(en) .intro{line-height:1.64}
-.download{grid-row:3;margin-top:32px}
+.download{grid-row:3;margin-top:24px;min-width:0}
+.platforms{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:13px;border:1px solid var(--line);border-radius:9px;background:#090912a6}
+.platforms button{display:flex;justify-content:center;align-items:center;gap:8px;min-height:39px;padding:4px 6px;border-radius:6px;color:var(--muted);font-size:14px;font-weight:600}
+.platforms small{font-size:12px;font-weight:400}
+.platforms button:hover{color:white}
+.platforms button[aria-pressed=true]{background:linear-gradient(120deg,rgb(var(--tint) / .18),#242434);color:white;box-shadow:inset 0 0 0 1px rgb(var(--tint) / .34)}
+.platforms button[aria-pressed=true] small{color:#e2ddff}
 .buttons{gap:12px}
 .buttons a{justify-content:center;gap:10px;border:1px solid #757687;border-radius:7px;font-size:15px;font-weight:600;padding:0 10px;height:52px;white-space:nowrap;flex:1 0 auto;transition:background-color .2s,transform .2s}
 .buttons .primary{background:linear-gradient(130deg,#fff,#ded9ff);border-color:white;color:#12111b;flex-grow:1.45}
@@ -106,7 +112,8 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:1180px){
  .stage,.help{grid-template-columns:37% 59%;column-gap:4%}
  .buttons{gap:8px}
- .buttons a{gap:7px;height:49px;font-size:14px;padding:0 7px}
+ .buttons a{gap:6px;height:49px;font-size:14px;padding:0 6px}
+ :lang(en) .buttons a{font-size:13px}
  .intro{font-size:14px}
  h1{margin:22px 0}
  .download{margin-top:24px}
@@ -150,6 +157,7 @@ body:has(dialog[open]){overflow:hidden}
  .legend{font-size:12px;margin-top:3px}
  #chapter{height:40px;line-height:normal}
  .download{margin-top:23px}
+ .platforms button{min-height:42px}
  .meta,.requirement{font-size:12px}
  .meta{margin-top:14px}
  summary{font-size:16px}
@@ -163,6 +171,8 @@ body:has(dialog[open]){overflow:hidden}
  .buttons svg{width:14px}
 }
 @media(max-width:365px){
+ .platforms button{font-size:13px;gap:5px}
+ .platforms small{font-size:11px}
  .buttons{flex-direction:column;align-items:stretch}
  .buttons a{font-size:14px}
  .side{align-items:start;flex-direction:column;gap:9px}

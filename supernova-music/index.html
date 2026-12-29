@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090a10">
 <title>Supernova Music · aespa 银翼版 | Infinite Pixels</title>
-<meta name="description" content="Supernova Music 是为 QQ 音乐电脑版制作的 aespa 主题播放器，支持专辑画面、成员小卡、同步歌词和逐曲特效。下载 Windows x64 安装版或免安装版。">
+<meta name="description" content="下载 Supernova Music 1.1.0，体验 aespa 专辑画面、成员小卡、逐曲动效和悬浮桌面歌词。查看系统要求和 11 首切歌演示。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Supernova Music · aespa × QQ 音乐">
-<meta property="og:description" content="专辑换景、成员照片和同步歌词 · Download for Windows 10/11 x64">
+<meta property="og:description" content="专辑换景、成员照片和桌面歌词 · Supernova Music 1.1.0">
 <meta property="og:url" content="https://infinitepixels.studio/supernova-music/">
 <meta property="og:image" content="https://infinitepixels.studio/supernova-music/preview.webp">
 <meta property="og:image:width" content="1600">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://infinitepixels.studio/supernova-music/">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="music.css?v=2">
+<link rel="stylesheet" href="music.css?v=110">
 <script>if(new URLSearchParams(location.search).get('lang')==='en')document.documentElement.lang='en';</script>
 </head>
 <body data-track="0">
@@ -34,17 +34,20 @@
   <div class="identity">
    <div class="edition"><img width="42" height="42" src="icon.png" alt=""><b>aespa</b> <span>×</span> <strong data-en="QQ Music">QQ 音乐</strong></div>
    <h1 id="title"><img width="1640" height="316" src="wordmark.png" alt="Supernova"> <span>Music</span></h1>
-   <p class="intro" data-en="A fan-made aespa player for QQ Music on Windows. Switch songs to change the album scene, choose a member portrait or follow the lyrics as they light up.">为 QQ 音乐电脑版设计的 aespa 主题播放器。切歌时，专辑合照和特效跟着换。点成员小卡看个人照，也可以跟着逐句亮起的歌词唱。</p>
+   <p class="intro" data-en="A desktop player for aespa fans. Switch songs to change the album scene, pick a member portrait and keep the lyrics above your other windows, lit in the album’s colours.">为 aespa 歌迷做的桌面播放器。切歌时，专辑合照和动效跟着换。点小卡看成员个人照，切到其他窗口时，悬浮歌词也会随专辑色逐句亮起。</p>
   </div>
-  <div class="download">
-   <div class="buttons">
-    <a id="setup" class="primary" href="https://github.com/tanshan2/infinite-pixels/releases/download/supernova-music-v1.0.0/SupernovaMusic-Windows-x64-Setup.msi">
+  <div class="download" id="download">
+<div data-system="windows" id="windowsDownload">
+    <div class="buttons">
+    <a id="setup" class="primary" href="https://github.com/tanshan2/infinite-pixels/releases/download/supernova-music-v1.1.0/SupernovaMusic-Windows-x64-Setup.msi">
      <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M0 0h9v9H0zm11 0h9v9h-9zM0 11h9v9H0zm11 0h9v9h-9z"/></svg>
      <span data-en="Download for Windows">下载 Windows 版</span></a>
-    <a id="portable" href="https://github.com/tanshan2/infinite-pixels/releases/download/supernova-music-v1.0.0/SupernovaMusic-Windows-x64-Portable.zip"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 1v12M5 8l5 5 5-5M2 13v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-en="Portable ZIP">免安装 ZIP</span></a>
+    <a id="portable" href="https://github.com/tanshan2/infinite-pixels/releases/download/supernova-music-v1.1.0/SupernovaMusic-Windows-x64-Portable.zip"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 1v12M5 8l5 5 5-5M2 13v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-en="Portable ZIP">免安装 ZIP</span></a>
+    </div>
+    <p class="meta">v1.1.0 &nbsp;·&nbsp; Windows 10 / 11 x64</p>
+    <p class="requirement" data-en="Requires QQ Music for Windows and WebView2. Both packages are unsigned.">需安装 QQ 音乐电脑版和 WebView2。安装版与免安装版均未签名。</p>
    </div>
-   <p class="meta">v1.0.0 &nbsp;·&nbsp; Windows 10 / 11 x64 &nbsp;·&nbsp; 151 MB</p>
-   <p class="requirement" data-en="Requires QQ Music for Windows. Both builds are unsigned.">需安装 QQ 音乐电脑版。两个版本均未签名。</p>
+
   </div>
   <figure>
    <div class="screen movie" id="movie">
@@ -93,29 +96,37 @@
  </div>
 </section>
 <section class="wrap help">
- <div class="side"><h2 data-en="Getting started">使用说明</h2><a class="hash" href="https://github.com/tanshan2/infinite-pixels/releases/download/supernova-music-v1.0.0/SHA256SUMS.txt"><span data-en="SHA-256 checksums">SHA-256 校验值</span> ↓</a></div>
+ <div class="side"><h2 data-en="Getting started">使用说明</h2><a class="hash" href="https://github.com/tanshan2/infinite-pixels/releases/download/supernova-music-v1.1.0/SHA256SUMS.txt"><span data-en="SHA-256 checksums">SHA-256 校验值</span> ↓</a></div>
  <div class="questions">
   <details open>
    <summary data-en="How do I start listening?">第一次打开，怎么开始听歌？</summary>
-   <p data-en="First, play a track in the QQ Music desktop app with your own account. Run the MSI installer and open Supernova Music, or extract the entire ZIP and run SupernovaMusic.exe. Your playlists, membership and playback stay in QQ Music.">先用自己的账号在 QQ 音乐电脑版播放一首歌。安装版双击 MSI，安装后从桌面打开 Supernova Music。免安装版完整解压后运行 SupernovaMusic.exe。歌单、会员和播放都由原版 QQ 音乐管理。</p>
+   <p data-system="windows" data-en="Play a track in QQ Music for Windows using your own account. Run the MSI installer and open Supernova Music, or extract the entire ZIP and run SupernovaMusic.exe. Your playlists, membership and playback stay in QQ Music.">先用自己的账号在 QQ 音乐电脑版播放一首歌。安装版双击 MSI，安装后从桌面打开 Supernova Music。免安装版完整解压后运行 SupernovaMusic.exe。歌单、会员和播放都由原版 QQ 音乐管理。</p>
+
+  </details>
+  <details open>
+   <summary data-en="How do I show bilingual desktop lyrics?">怎么打开双语桌面歌词？</summary>
+   <p data-system="windows" data-en="Turn on Desktop Lyrics and Translation in QQ Music first. In Supernova Music, open Customize → Desktop Lyrics and enable translation. A second line appears when QQ Music provides one. The QQ Music overlay moves out of view while Supernova displays it and returns when you turn off the overlay or quit.">先开启 QQ 音乐的「桌面歌词」和「翻译」，再到 Supernova Music 的「定制 → 桌面歌词」开启歌词和译文。歌曲有译文时会显示双语。接管显示期间，原版歌词窗会暂时移出屏幕。关闭悬浮歌词或退出播放器后，原版歌词窗会自动回到原位。</p>
+
+   <p data-en="Drag the lyrics into place. Lock them to let clicks pass through to other apps. In Customize → Desktop Lyrics, unlock or reset the position and adjust the type size.">拖动歌词调整位置。锁定后，鼠标点击会穿透到下方窗口。回到「定制 → 桌面歌词」可以解锁、重置位置或调整字号。</p>
   </details>
   <details>
    <summary data-en="Which tracks have custom scenes?">哪些歌有专属画面？</summary>
    <p data-en="76 aespa and member recordings have scenes timed to the song. Choose Auto in settings. The player includes 18 photo sets and 72 portraits. Rich Man uses a photo filmstrip. No songs or music videos are bundled.">在「定制」里选择「自动」，76 首 aespa 和成员相关曲目会随进度切换分镜。内置 18 组专辑照片和 72 张个人照。《Rich Man》使用照片胶片。下载包不含歌曲音频或 MV。</p>
   </details>
-  <details>
+  <details data-system="windows">
    <summary data-en="What if the player or lyrics won’t load?">打不开界面或歌词不同步怎么办？</summary>
-   <p data-en="This build was tested with QQ Music for Windows 21.11. Restore the main QQ Music window, exit compact mode and refresh the playlist or resync lyrics. Word timing is estimated. If the interface won’t load, check that you have the Microsoft runtime below.">此版本按 QQ 音乐电脑版 21.11 适配。请展开原版主窗口，退出精简模式后刷新歌单，或在歌词页点「重同步」。逐词时间为估算值。界面无法加载时，请检查是否安装了以下微软运行时。</p>
+   <p data-en="This version targets QQ Music for Windows 21.11. Restore the main QQ Music window, exit compact mode and refresh the playlist or resync lyrics. Word timing is estimated. If the interface won’t load, check the Microsoft runtime below.">此版本按 QQ 音乐电脑版 21.11 适配。请展开原版主窗口，退出精简模式后刷新歌单，或在歌词页点「重同步」。逐词时间为估算值。界面无法加载时，请检查是否安装了以下微软运行时。</p>
    <a class="runtime" href="https://developer.microsoft.com/zh-cn/microsoft-edge/webview2/" target="_blank" rel="noopener noreferrer">Microsoft Edge WebView2 Runtime ↗</a>
   </details>
+
  </div>
 </section>
 </main>
-<footer class="wrap"><span data-en="An independent fan project. Not affiliated with Tencent, aespa or SM Entertainment.">个人同人作品，与腾讯、aespa 及 SM Entertainment 无隶属关系。</span><a href="https://github.com/tanshan2/infinite-pixels/releases/tag/supernova-music-v1.0.0" data-en="Release notes ↗">版本说明 ↗</a></footer>
+<footer class="wrap"><span data-en="An independent fan project with no affiliation to Tencent, aespa or SM Entertainment.">个人同人作品，与腾讯、aespa 及 SM Entertainment 无隶属关系。</span><a href="https://github.com/tanshan2/infinite-pixels/releases/tag/supernova-music-v1.1.0" data-en="Release notes ↗">版本说明 ↗</a></footer>
 <dialog id="viewer" aria-label="播放器预览" data-label="Player preview">
  <form method="dialog"><button class="exit" aria-label="关闭" data-label="Close" autofocus>×</button></form>
  <img id="large" alt="">
 </dialog>
-<script src="music.js?v=2"></script>
+<script src="music.js?v=110"></script>
 </body>
 </html>

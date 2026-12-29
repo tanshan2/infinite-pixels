@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+
   const english = document.documentElement.lang === 'en';
   if (english) {
     document.title = 'Supernova Music · aespa Silver Wing | Infinite Pixels';
