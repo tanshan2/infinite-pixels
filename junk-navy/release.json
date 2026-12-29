@@ -1,0 +1,46 @@
+{
+  "engineSize": 9564619,
+  "packSize": 116835012,
+  "parts": [
+    {
+      "file": "cargo-01.bin",
+      "size": 14680064,
+      "version": "db6d7b349d9e"
+    },
+    {
+      "file": "cargo-02.bin",
+      "size": 14680064,
+      "version": "0b55705edacd"
+    },
+    {
+      "file": "cargo-03.bin",
+      "size": 14680064,
+      "version": "5f5fa28af6aa"
+    },
+    {
+      "file": "cargo-04.bin",
+      "size": 14680064,
+      "version": "415c70f4e0b2"
+    },
+    {
+      "file": "cargo-05.bin",
+      "size": 14680064,
+      "version": "497c4ffc3286"
+    },
+    {
+      "file": "cargo-06.bin",
+      "size": 14680064,
+      "version": "812e6a1ed6c4"
+    },
+    {
+      "file": "cargo-07.bin",
+      "size": 14680064,
+      "version": "4ff942924021"
+    },
+    {
+      "file": "cargo-08.bin",
+      "size": 14074564,
+      "version": "a1bdacd59c8c"
+    }
+  ]
+}

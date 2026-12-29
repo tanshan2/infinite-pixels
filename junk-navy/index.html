@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>破烂舰队 · Junk Navy | Infinite Pixels</title>
+<meta name="description" content="跟企鹅船长拼船出海，登岛搬货，天黑前返港。Junk Navy is a 3D salvage adventure for solo and local split-screen play.">
+<link rel="canonical" href="https://infinitepixels.studio/junk-navy/">
+<meta property="og:title" content="破烂舰队 · Junk Navy">
+<meta property="og:description" content="拼一条船，跟企鹅船长上岛搬冰箱。Play solo or share a keyboard.">
+<meta property="og:image" content="https://infinitepixels.studio/junk-navy/crew.webp">
+<meta name="theme-color" content="#082930">
+<link rel="icon" href="captain.png">
+<link rel="preload" as="font" href="title.otf" crossorigin>
+<script>if (new URLSearchParams(location.search).get('lang')==='en') document.documentElement.lang='en'</script>
+<link rel="stylesheet" href="dock.css">
+</head>
+<body>
+<div id="landing">
+  <header>
+    <a class="brand" href="../" id="home">
+      <svg width="27" height="27" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#3eabc1" d="M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2z"/><path fill="#90c776" d="M4 3h4v2H7v2H5v2H3V5h1zM10 6h3v3h-1v3h-2V9H9V7h1zM6 11h2v2H6z"/><path fill="#ffdd95" d="M11 3h1v1h-1zM4 8h1v1H4z"/></svg>
+      INFINITE PIXELS
+    </a>
+    <nav>
+      <a id="back" href="../"><span aria-hidden="true">←</span> <span lang="zh">返回首页</span><span lang="en">Back home</span></a>
+      <a href="?lang=en" lang="zh" hreflang="en">EN</a><a href="?lang=zh" lang="en" hreflang="zh">中文</a>
+    </nav>
+  </header>
+  <main>
+    <div class="art">
+      <svg viewBox="0 0 600 576" aria-hidden="true">
+        <g stroke="#ffecb8" fill="none" opacity=".62" transform="rotate(12 300 290)">
+          <circle cx="300" cy="290" r="243" stroke-dasharray="1 15.97" stroke-width="12"/>
+          <circle cx="300" cy="290" r="227" stroke-width="1.2"/>
+          <path d="M300 24v63M300 495v61M33 290h63M504 290h63" stroke-width="2"/>
+          <path fill="#ffebaf" d="M300 32l-8 20h16Z"/>
+        </g>
+      </svg>
+      <img src="captain.png" alt="" width="592" height="598" fetchpriority="high">
+    </div>
+    <div class="copy">
+      <div class="edition"><i></i><span lang="zh">网页试玩版</span><span lang="en">WEB DEMO</span><b> / </b><span lang="zh">单人 · 同屏合作</span><span lang="en">SOLO &amp; LOCAL CO-OP</span></div>
+      <h1 lang="zh" aria-label="破烂舰队"><span>破</span><span>烂</span><span>舰</span><span>队</span></h1>
+      <h1 lang="en" aria-label="Junk Navy"><span>Junk</span> <span>Navy</span></h1>
+      <div class="subtitle" lang="zh">JUNK NAVY</div>
+      <div class="subtitle" lang="en">破烂舰队</div>
+      <p lang="zh">捡块门板当甲板，绑上油桶就出海。和企鹅船长去制冰厂搬走旧冰箱，躲开海象，赶在天黑前把货运回码头。</p>
+      <p lang="en">Lash a door to a pair of oil drums and set sail. Help the penguin captain snatch a fridge from the iceworks, dodge the walrus and get home before dark.</p>
+      <div class="actions">
+        <button id="play" class="primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4L20 12Z"/></svg><span lang="zh">开始试玩</span><span lang="en">Play now</span></button>
+        <button id="watch" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 7.5v9l7-4.5Z"/></svg><span lang="zh">看实机录像</span><span lang="en">Gameplay</span><small>0:26</small></button>
+      </div>
+      <div class="spec"><span lang="zh">电脑键鼠操作 · 首次加载约 126 MB</span><span lang="en">Desktop keyboard &amp; mouse · Chinese UI · 126 MB</span><br><span lang="zh">首次进入码头需要几十秒准备 3D 场景。</span><span lang="en">Allow extra time for the first 3D scene to load.</span></div>
+    </div>
+  </main>
+  <footer>
+    <div class="keys">
+      <strong><span lang="zh">船员手册</span><span lang="en">Controls</span></strong>
+      <span><kbd>WASD</kbd><span lang="zh">移动</span><span lang="en">Move</span></span>
+      <span><kbd>E</kbd><span lang="zh">拿放</span><span lang="en">Grab</span></span>
+      <span><kbd>G</kbd><span lang="zh">合抬</span><span lang="en">Lift together</span></span>
+      <span><kbd>F</kbd><span lang="zh">敲钟出海</span><span lang="en">Set sail</span></span>
+      <span><kbd>F2</kbd><span lang="zh">同屏加入</span><span lang="en">Join locally</span></span>
+      <button id="guide"><span lang="zh">全部操作</span><span lang="en">Full guide</span> ↗</button>
+    </div>
+    <div class="credits"><span>INFINITE PIXELS &nbsp; / &nbsp; JUNK NAVY</span><button id="licenses"><span lang="zh">制作与许可</span><span lang="en">Credits &amp; licences</span></button></div>
+  </footer>
+</div>
+<dialog id="movie"><button class="close" aria-label="关闭 Close">×</button><video controls playsinline preload="none" poster="crew.webp" src="voyage.mp4" aria-label="实机录像 Gameplay"></video></dialog>
+<dialog id="manual">
+  <button class="close" aria-label="关闭 Close">×</button>
+  <article lang="zh">
+    <h2>第一次出海</h2>
+    <p>进入游戏后，选「开始游戏」和「从零造船」。首次进入码头需要编译 3D 场景，请稍候。点击画面控制视角，按 Esc 释放鼠标或暂停。</p>
+    <h3>01　拼船</h3><p>用 WASD 走到木托盘旁，按 E 拿起，走到码头边面朝水面再按 E。继续铺门板，给船边挂上轮胎和油桶，留些浮力装货。数字键 5 存蓝图，6 打开工坊。</p>
+    <h3>02　上岛</h3><p>走到钟旁按 F 出发，到船舵前按 E 掌舵。W / S 调速，A / D 转向。跟着罗盘靠岸，上岛找冰箱。空格跳跃，Shift 冲刺，C 切换视角。</p>
+    <h3>03　同屏合作</h3><p>在码头按 F2 加入第二位船员。用 IJKL 移动，方向键转头，U 拿放，O 使用。两人分别按 G 和 M 合抬大件，也可以用手柄按 A 加入。</p>
+  </article>
+  <article lang="en">
+    <h2>Your first voyage</h2>
+    <p>The game is in Chinese. Choose 开始游戏 (Start), then 从零造船 (Build from scratch). The first 3D scene takes time to compile. Click the game to look around. Esc releases the mouse or pauses.</p>
+    <h3>01　Build a raft</h3><p>Move with WASD. Press E by a pallet, face the water at the edge of the pier and press E again. Add doors for deck space and tyres or drums for buoyancy. Press 5 to save your design or 6 for the workshop.</p>
+    <h3>02　Head for the iceworks</h3><p>Ring the bell with F and take the helm with E. Use W / S for speed and A / D to steer. Follow the compass and slow down at the shore. Space jumps, Shift dashes and C changes the camera.</p>
+    <h3>03　Share a keyboard</h3><p>Press F2 to join at the dock. Player two moves with IJKL, looks around with the arrow keys, grabs with U and interacts with O. Use G and M to lift together. A controller can join with A.</p>
+  </article>
+</dialog>
+<dialog id="credits">
+  <button class="close" aria-label="关闭 Close">×</button>
+  <article><h2>Junk Navy</h2>
+    <p lang="zh">实机录像来自桌面开发版。网页版支持单人和本地同屏，暂不提供 Steam 联机，光影和远景细节有所简化。</p>
+    <p lang="en">Footage is from the desktop build. The Web demo supports solo and local play, with simplified lighting and scenery. Steam multiplayer is unavailable.</p>
+    <p>Godot Engine 4.8 · <a href="godot-license.txt">MIT</a> · <a href="godot-credits.txt">Third-party licences</a><br>Noto Sans SC · <a href="font-license.txt">SIL OFL 1.1</a><br>Water · <a href="water-license.txt">MIT</a><br>Environment · <a href="https://polyhaven.com/">Poly Haven</a> · <a href="https://kenney.nl/assets/pirate-kit">Kenney</a></p>
+  </article>
+</dialog>
+<section id="stage" hidden>
+  <canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="破烂舰队 Junk Navy"></canvas>
+  <div id="status" hidden>
+    <div class="load">
+      <img src="captain.png" width="116" alt="">
+      <h2 id="state" role="status"></h2>
+      <progress value="0" max="100"></progress>
+      <p id="hint"></p>
+      <button id="reset"><span lang="zh">返回介绍页</span><span lang="en">Back to game page</span></button>
+    </div>
+  </div>
+</section>
+<script src="dock.js"></script>
+</body>
+</html>
