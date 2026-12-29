@@ -519,17 +519,17 @@ button{font:inherit;color:inherit}
 .pulse{position:relative;flex:none;display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 8px var(--ember)}
 .pulse::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--ember);opacity:0;animation:npulse 2.2s ease-out infinite}
 @keyframes npulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.2);opacity:0}}
-/* coming soon: a pixel heading and two posters */
-.nw{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:calc(18px + var(--st)) 18px calc(18px + var(--sb));background:radial-gradient(ellipse at 50% 40%,rgba(10,16,20,.82),rgba(3,5,7,.94) 70%);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+/* the pixel headline, latest release and previews */
+.nw{position:fixed;inset:0;z-index:8;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:calc(18px + var(--st)) 18px calc(18px + var(--sb));background:radial-gradient(ellipse at 50% 40%,rgba(10,16,20,.82),rgba(3,5,7,.94) 70%);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
 .nw.on{opacity:1;visibility:visible;transition:opacity .4s}
-.nw-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;width:min(860px,100%);margin:auto}
+.nw-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;width:min(1150px,100%);margin:auto}
 .nw-x{position:fixed;top:calc(18px + var(--st));right:18px;z-index:2;border:1px solid rgba(237,230,211,.25);background:rgba(6,10,12,.7);color:var(--ivory);font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;padding:8px 12px;cursor:pointer;transition:border-color .2s,color .2s}.nw-x:hover{border-color:var(--ember);color:var(--ember)}
-.nw-top{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;opacity:0;transform:translateY(-10px);transition:opacity .5s .1s,transform .6s .1s cubic-bezier(.2,.8,.2,1)}
+.nw-top{display:flex;max-width:100%;flex-direction:column;align-items:center;gap:12px;text-align:center;opacity:0;transform:translateY(-10px);transition:opacity .5s .1s,transform .6s .1s cubic-bezier(.2,.8,.2,1)}
 .nw.on .nw-top{opacity:1;transform:none}
 .nw-k{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.28em;color:var(--cyan)}.nw-k i{font-style:normal;opacity:.6}
 .nw-title{display:block;max-width:100%;height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 18px rgba(242,166,90,.18))}
 .nw-sub{font-family:var(--f-serif);font-size:15px;letter-spacing:.4em;color:#CFC8B6}
-.nw-row{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%}
+.nw-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%}
 .nw-p{position:relative;display:flex;flex-direction:column;border:1px solid rgba(237,230,211,.14);background:#0B0F12;opacity:0;transform:translateY(26px);transition:opacity .6s var(--d) cubic-bezier(.2,.8,.2,1),transform .7s var(--d) cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
 .nw.on .nw-p{opacity:1;transform:none}
 .nw-p:hover{border-color:rgba(242,166,90,.6);box-shadow:0 20px 60px -20px rgba(242,166,90,.25)}
@@ -541,19 +541,28 @@ button{font:inherit;color:inherit}
 .nw-pic::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0B0F12 0%,rgba(11,15,18,0) 45%),repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px)}
 .nw-no{position:absolute;left:14px;top:14px;z-index:1;padding:3px 7px;background:rgba(6,8,10,.7);border:1px solid rgba(242,166,90,.5);font-family:var(--f-mono);font-size:11px;color:var(--ember);letter-spacing:.1em}
 .nw-soon{position:absolute;right:14px;top:14px;z-index:1;padding:4px 9px;background:var(--ember);color:#0B0F12;font-family:var(--f-mono);font-size:10px;font-weight:500;letter-spacing:.2em}
-.nw-c{display:flex;flex-direction:column;gap:8px;padding:2px 22px 22px;margin-top:-30px;position:relative;z-index:1}
+.nw-c{display:flex;flex:1;flex-direction:column;gap:8px;padding:2px 22px 22px;margin-top:-30px;position:relative;z-index:1}
 .nw-logo{align-self:flex-start;display:flex;flex-direction:column;gap:2px;color:var(--ivory);text-decoration:none}
 .nw-l{font-family:var(--f-serif);font-weight:700;font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:.05em;transition:color .25s}.nw-l em{font-style:normal;color:var(--ember)}
 .nw-naval .nw-l{font-family:var(--f-display);letter-spacing:.12em;font-size:clamp(22px,2.6vw,29px)}
 .nw-l2{font-family:var(--f-serif);font-size:15px;letter-spacing:.3em;color:#CFC8B6}
 .nw-logo:hover .nw-l{color:var(--ember)}
 .nw-s{margin:2px 0 0;font-size:13.5px;line-height:1.75;color:#CFC8B6;text-wrap:pretty}
-.nw-m{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;color:var(--mute)}
+.nw-m{margin-top:auto;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;color:var(--mute)}
 .nw-go{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:10px 16px;border:1px solid var(--ember);color:var(--ember);font-size:12.5px;letter-spacing:.16em;text-decoration:none;transition:background .25s,color .25s}
 .nw-go:hover,.nw-go:focus-visible{background:var(--ember);color:#0B0F12}.nw-go u{text-decoration:none}
 .nw-logo:focus-visible,.nw-go:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
 .nw-ft{margin:0;text-align:center;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;color:var(--mute)}
-@media (max-width:720px){.nw{place-items:start center}.nw-in{gap:16px;padding-top:34px}.nw-row{grid-template-columns:1fr;gap:14px}.nw-pic{aspect-ratio:16/9}.nw-sub{font-size:13px;letter-spacing:.3em}}
+.nw-supernova .nw-pic{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:44px 12px;background:radial-gradient(ellipse at 50% 35%,#344056,#0B0F12 72%)}
+.nw-supernova .nw-pic a{display:block;width:100%}
+.nw-supernova .nw-pic::after{content:none}
+.nw-supernova .nw-pic img{aspect-ratio:16/9;height:auto;object-fit:contain;box-shadow:0 0 0 1px var(--line),0 8px 22px #06080A}
+.nw-supernova .nw-soon{background:#5FD3A2}
+.nw-supernova .nw-l{letter-spacing:.01em;font-size:clamp(23px,2.56vw,31px)}
+.nw-supernova .nw-go{letter-spacing:.07em}
+@media (max-width:1020px){.nw-c{padding:2px 14px 18px}.nw-supernova .nw-go{padding-inline:10px}}
+@media (max-width:860px){.nw{place-items:start center}.nw-in{max-width:510px;gap:16px;padding-top:34px}.nw-row{grid-template-columns:minmax(0,1fr);gap:14px}.nw-pic{aspect-ratio:16/9}.nw-sub{font-size:13px;letter-spacing:.22em}.nw-supernova .nw-pic{aspect-ratio:auto;padding-block:46px 16px}.nw-supernova .nw-c{margin-top:0}.nw-supernova .nw-l{font-size:clamp(23px,7vw,31px)}}
+@media (max-width:395px){.news-pill{gap:7px;padding-inline:10px;letter-spacing:.02em}.news-pill .k{white-space:nowrap;letter-spacing:.08em}}
 @media (prefers-reduced-motion:reduce){.nw-p,.nw.on .nw-p,.nw-top,.nw.on .nw-top{transition:none;opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pulse::after{animation:none}}
 </style>
@@ -2212,7 +2221,8 @@ const SAT_VIEW = {
 const RM_W = 960; // the room is a ring this many pixels round: walk off one side and you come back on the other
 function text35(g, str, x, y, col) { g.fillStyle = col; [...str].forEach((ch, i) => { const q = F35[ch]; for (let k = 0; k < 15; k++) if (q[k] === '1') g.fillRect(x + i * 4 + k % 3, y + ((k / 3) | 0), 1, 1); }); }
 const F35 = { H: '101101111101101', K: '101101110101101', W: '101101101111101', B: '110101110101110', 3: '111001111001111', 4: '101101111001001', F: '111100110100100', V: '101101101101010', U: '101101101101111', A: '111101111101101', C: '111100100100111', D: '110101101101110', E: '111100110100111', G: '111100101101111', I: '111010010010111', L: '100100100100111', M: '101111111101101', N: '110101101101101', O: '111101101101111', P: '111101111100100', R: '111101110101101', S: '111100111001111', T: '111010010010010', X: '101101010101101', Y: '101101010010010', 0: '111101101101111', 1: '010110010010111', 2: '111001111100111', '-': '000000111000000', ' ': '000000000000000' };
-const IMGEL = { l: new Image(), p: new Image(), hello: new Image(), ad1: new Image(), ad2: new Image(), paradise: new Image(), aespa: new Image(), words: new Image(), paw: new Image(), naval: new Image(), navalP: new Image() }; for (const k in IMGEL) { IMGEL[k].onload = () => { for (const id in ROOMS) ROOMS[id].base = null; }; IMGEL[k].src = IMG[k]; }
+IMG.supernova = 'supernova-music/preview.webp';
+const IMGEL = { supernova: new Image(), l: new Image(), p: new Image(), hello: new Image(), ad1: new Image(), ad2: new Image(), paradise: new Image(), aespa: new Image(), words: new Image(), paw: new Image(), naval: new Image(), navalP: new Image() }; for (const k in IMGEL) { IMGEL[k].onload = () => { for (const id in ROOMS) ROOMS[id].base = null; }; IMGEL[k].src = IMG[k]; }
 function buildRoomGame() {
   const W = RM_W, H = 180, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d', { willReadFrequently: true });
   const K = { wall: '#2A414B', wall2: '#22353E', seam: '#1B2B32', wallhi: '#35525E', trim: '#4A626C', floor: '#1F2E36', fline: '#131D22', ceil: '#121B20', beam: '#1E2D34', m1: '#C9CFCA', m2: '#9AA39E', m3: '#6E7875', m4: '#4A555B', k: '#0B0E11', ind: '#343A60', ind2: '#252A47', ind3: '#5560A0', em: '#F2A65A', red: '#D8503E', yel: '#F3D27A', blu: '#6FB7FF', grn: '#5FD3A2', wood: '#7A6150', wood2: '#54412F', wood3: '#9A7C64', crt: '#565D66', crt2: '#3C4249', cream: '#EDE6D3', rust: '#C26A40', rust2: '#8A4528', leaf: '#3C9A68', leaf2: '#2A7350', leaf3: '#63C489' };
@@ -2546,6 +2556,11 @@ const PARADISE_CH1_EN = ['The friend pulled up where the streets of the old town
   'Elliott stood by the door and waited for her to go out first. He opened the notebook again and saw the unfinished blank page. His pen hung over the paper, and even when the woman on duty took back the ballpoint she had lent him, it never came down.'];
 // real works, as they are added. What is not known yet (cover art, description, role) stays "to be added" on the card
 const WORKS = {
+  supernova: { zh: 'Supernova Music', en: 'Supernova Music', sum: { zh: '我给 QQ 音乐做的 aespa 主题播放器。切换歌曲，唱片、歌词和动画跟着换，原来的歌单也还在。', en: 'My aespa player for QQ Music. The record, lyrics and animations change with the song. You keep your playlists.' },
+    host: { zh: 'Windows x64 · 需安装 QQ 音乐', en: 'Windows x64 · Requires QQ Music' }, go: { zh: 'Windows 下载', en: 'Download for Windows' },
+    url: { zh: 'supernova-music/?lang=zh', en: 'supernova-music/?lang=en' }, role: { zh: '个人项目', en: 'Personal project' },
+    contrib: { zh: '播放器界面、歌曲动效、歌词同步', en: 'Player interface, song animations and lyric sync' },
+    img: { zh: 'supernova', en: 'supernova' }, shot: { zh: '播放器截图', en: 'Player screenshot' } },
   // a case study with a page of its own (paw-thread.html): its card links there as well as to the store
   paw: { zh: 'PAW & THREAD', en: 'PAW & THREAD', tall: true, sum: { zh: '面向美国与加拿大市场的宠物定制品牌，围绕肖像服装、随身纪念品与善终纪念用品，探索从产品概念、AI 视觉制作到 Shopify 网站搭建的完整流程。', en: 'A personalised pet brand for the US and Canada, exploring portrait apparel, everyday keepsakes and memorial objects through AI-assisted product visuals and a bilingual Shopify storefront.' },
     host: { zh: 'Shopify 独立站 · 英文与简体中文', en: 'Shopify store · English and Chinese' }, stage: { zh: '开发中，尚未开售', en: 'In development, not yet on sale' },
@@ -3279,7 +3294,7 @@ SAT_HI.contact = { w: 240, h: 124, build: buildContactHi, cv: null, info: [89, 6
 
 /* ---------- the featured satellite: a glass dome, and the best work adrift in the middle of it, going slowly round ---------- */
 // each case: a real work by its key in WORKS (with its picture; upright if the work is `tall`), or 'l' / 'p' for a sample slot
-const FEAT = ['paw', 'ad1', 'ad2', 'hello', 'feedfish'], FEAT_STEP = TAU / FEAT.length, FEAT_STARS = [], FEAT_PIC = {};
+const FEAT = ['supernova', 'paw', 'ad1', 'ad2', 'hello', 'feedfish'], FEAT_STEP = TAU / FEAT.length, FEAT_STARS = [], FEAT_PIC = {};
 function featPic(kind) { const w = WORKS[kind]; if (!w) return IMGEL[kind]; if (w.img) return IMGEL[w.img.zh]; if (FEAT_PIC[kind]) return FEAT_PIC[kind];
   // a work with no picture yet (Feedfish's page is locked): a small card of its own, a fish and the name, 88 × 60 like a case
   const cv = document.createElement('canvas'); cv.width = 88; cv.height = 60; const g = cv.getContext('2d'), R = (x, y, w2, h2, c) => { g.fillStyle = c; g.fillRect(x, y, w2, h2); };
@@ -3329,7 +3344,7 @@ function dynFeatured(g, R, tt) {
   for (let k = 0; k < 44; k++) { const a = k / 44 * TAU, z = Math.sin(a), on = (((k - Math.floor(tt * 4)) % 11) + 11) % 11 === 0; R(Math.round(160 + Math.cos(a) * 126), Math.round(153 + z * 21), 2, 1, on ? '#FFF1CF' : z > 0 ? '#C9A24E' : '#6E5A2E'); }
   // a beam down from the hub onto whichever is in front
   for (let y = 13; y < 150; y++) { const hw = 3 + (y - 13) * 0.36; R(Math.round(160 - hw), y, Math.round(hw * 2), 1, 'rgba(255,236,200,.03)'); }
-  const items = FEAT.map((kind, i) => { const a = room.spin + i * FEAT_STEP, z = Math.cos(a), zn = (z + 1) / 2, s = 0.36 + 0.64 * Math.pow(zn, 1.9), tall = WORKS[kind] ? !!WORKS[kind].tall : kind === 'p', bw = tall ? 50 : 88, bh = tall ? 68 : 60, w = Math.round(bw * s), h = Math.round(bh * s), x = 160 + Math.sin(a) * 116, y = 74 - (1 - zn) * 12 + (reduced ? 0 : Math.sin(ct * 0.8 + i * 1.7) * 1.6);
+  const items = FEAT.map((kind, i) => { const a = room.spin + i * FEAT_STEP, z = Math.cos(a), zn = (z + 1) / 2, s = 0.36 + 0.64 * Math.pow(zn, 1.9), tall = WORKS[kind] ? !!WORKS[kind].tall : kind === 'p', bw = tall ? 50 : 88, bh = tall ? 68 : kind === 'supernova' ? 50 : 60, w = Math.round(bw * s), h = Math.round(bh * s), x = 160 + Math.sin(a) * 116, y = 74 - (1 - zn) * 12 + (reduced ? 0 : Math.sin(ct * 0.8 + i * 1.7) * 1.6);
     return { i, kind, z, zn, w, h, x0: Math.round(x - w / 2), y0: Math.round(y - h / 2), fx: 160 + Math.sin(a) * 116, fy: 153 + z * 18 }; }).sort((p, q) => p.z - q.z);
   for (const it of items) { const { x0, y0, w, h, zn } = it, im = featPic(it.kind), isFront = it.i === front && it.zn > 0.9;
     // where it floats above the platform: a pool of light, and the thread of the beam that holds it
@@ -3348,7 +3363,7 @@ function dynFeatured(g, R, tt) {
   for (let i = 0; i < 9; i++) { const p = ((tt * 0.05 + hash2(i, 3)) % 1); g.globalAlpha = 0.5 * Math.sin(PI * p); R(Math.round(160 + (hash2(i, 9) - 0.5) * 70 * (0.3 + p)), Math.round(140 - p * 120), 1, 1, '#FFF1CF'); } g.globalAlpha = 1;
 }
 ROOMS.featured = { build: buildRoomFeatured, pre: preFeatured, dyn: dynFeatured, base: null, fixed: true, bg: '#131726', home: 160, start: 160,
-  lead: { zh: '最前面是 PAW & THREAD，一个宠物定制品牌和 Shopify 独立站项目，点开可以看项目案例或访问网站。后面是我为香港一家金融公司做的两支 AI 广告，点开就能播放；再后面是两款游戏《你好，新朋友！》和《摸鱼》。', en: 'In front is PAW & THREAD, a pet personalisation brand and Shopify store: open it for the case study or the site. Then come two AI ads I made for a financial company in Hong Kong, which play when opened, and two games, “Hello, New Friend!” and “Feedfish”.' },
+  lead: { zh: '最前面是我给 QQ 音乐做的 aespa 主题播放器 Supernova Music，点开可以下载 Windows 版。往后转，还有宠物定制品牌 PAW & THREAD、我为香港一家金融公司做的两支 AI 广告，以及游戏《你好，新朋友！》和《摸鱼》。', en: 'First up is Supernova Music, my aespa player for QQ Music. Open it for the Windows download. Spin further for PAW & THREAD, a personalised pet brand, two AI ads I made for a financial company in Hong Kong, and two games, “Hello, New Friend!” and “Feedfish”.' },
   hint: { zh: '按住左右拖动，把作品转到面前 · 点正面那件看详情', en: 'Drag sideways to bring a work round · click the one in front for details' },
   secs: FEAT.map((kind) => [0, WORKS[kind] ? WORKS[kind].zh : '[作品名称]', WORKS[kind] ? WORKS[kind].en : '[Work title]']),
   hots: FEAT.map((kind, i) => ({ id: 'w' + (i + 1), i: i + 1, ...(WORKS[kind] ? { work: WORKS[kind] } : { img: kind }), rect: [-500, -500, 1, 1], screen: [0, 0, 92, 62], tag: [-999, -999] })),
@@ -4895,11 +4910,13 @@ function ncItems() {
   out.push({ id: 'moon', kind: 'moon', code: 'LUNA', n: MOON_NODE });
   return out;
 }
-// news on the opening view: the newest project, not yet open, one click from the title
+// Reopen the latest releases and previews from the title.
 function newsHTML() { const zh = lang === 'zh';
-  return `<button class="news-pill" type="button" data-newsopen><b class="pulse"></b><span class="k">NEWS · 02</span><span>${zh ? '两个新项目即将上线' : 'Two new projects, coming soon'}</span><u aria-hidden="true">→</u></button>`; }
-// two banners over the opening view: what is coming next. Only a banner's name goes in; anywhere else, Esc or the close button puts them away
+  return `<button class="news-pill" type="button" data-newsopen><b class="pulse"></b><span class="k">NEWS · ${String(NEWS.length).padStart(2, '0')}</span><span>${zh ? 'Supernova Music 已上线' : 'Supernova Music is out'}</span><u aria-hidden="true">→</u></button>`; }
+// Project links lead to their own pages. Esc or a click outside the links returns home.
 const NEWS = [
+  { id: 'supernova', live: true, href: WORKS.supernova.url, go: WORKS.supernova.go, img: IMG.supernova, logo: 'Supernova <em>Music</em>', sub2: { zh: '', en: '' },
+    meta: WORKS.supernova.host, sum: WORKS.supernova.sum },
   { id: 'paw', href: 'paw-thread.html', img: 'assets/paw-thread/keychain-poster.jpg', logo: 'PAW <em>&amp;</em> THREAD', sub2: { zh: '', en: '' },
     meta: { zh: '宠物定制品牌 · Shopify 独立站 · 美国 / 加拿大', en: 'Pet brand · Shopify store · US / Canada' },
     sum: { zh: '把你家宠物的肖像和名字，做成卫衣、钥匙扣、包挂和纪念用品。', en: 'Your pet’s portrait and name on sweatshirts, keychains, bag charms and keepsakes.' } },
@@ -4909,19 +4926,24 @@ const NEWS = [
 ];
 const newsEl = document.getElementById('newsOv');
 function buildNews() { const zh = lang === 'zh';
-  newsEl.setAttribute('aria-label', zh ? '即将上线' : 'Coming soon');
+  newsEl.setAttribute('aria-label', zh ? '新动态' : 'Latest news');
   newsEl.innerHTML = `<div class="nw-in"><button class="nw-x" type="button" data-nwclose aria-label="${zh ? '关闭' : 'Close'}">ESC ✕</button>`
-    + `<div class="nw-top"><span class="nw-k"><b class="pulse"></b>NEWS <i>//</i> ${zh ? '新动态' : 'TRANSMISSION'}</span><canvas class="nw-title" width="1" height="1" aria-label="COMING SOON" role="img"></canvas><span class="nw-sub">${zh ? '两个正在做的新项目' : 'Two new projects on the way'}</span></div>`
-    + `<div class="nw-row">` + NEWS.map((n, i) => `<article class="nw-p nw-${n.id}" style="--d:${0.25 + i * 0.14}s"><div class="nw-pic"><img src="${n.img || IMG.navalP}" alt="" loading="lazy"><span class="nw-no">0${i + 1}</span><span class="nw-soon">COMING SOON</span></div>`
-      + `<div class="nw-c"><a class="nw-logo" href="${n.href}${lang === 'zh' && n.id === 'paw' ? '?lang=zh' : ''}"><span class="nw-l">${n.logo}</span>${n.sub2[lang] ? `<span class="nw-l2">${n.sub2[lang]}</span>` : ''}</a>`
+    + `<div class="nw-top"><span class="nw-k"><b class="pulse"></b>NEWS <i>//</i> ${zh ? '新动态' : 'TRANSMISSION'}</span><canvas class="nw-title" width="1" height="1" aria-label="LATEST NEWS" role="img"></canvas><span class="nw-sub">${zh ? '新作发布 · 两项预告' : 'One release · Two previews'}</span></div>`
+    + `<div class="nw-row">` + NEWS.map((n, i) => {
+      const href = typeof n.href === 'string' ? n.href + (zh && n.id === 'paw' ? '?lang=zh' : '') : n.href[lang];
+      const go = n.go ? n.go[lang] : n.id === 'paw' ? (zh ? '查看项目' : 'View project') : (zh ? '抢先试玩' : 'Play the preview');
+      const img = `<img src="${n.img || IMG.navalP}" alt="" loading="lazy">`;
+      return `<article class="nw-p nw-${n.id}" style="--d:${0.25 + i * 0.14}s"><div class="nw-pic">${n.live ? `<a href="${href}" aria-label="${go}">${img}</a>` : img}<span class="nw-no">0${i + 1}</span><span class="nw-soon">${n.live ? (zh ? '已上线' : 'OUT NOW') : 'COMING SOON'}</span></div>`
+      + `<div class="nw-c"><a class="nw-logo" href="${href}"><span class="nw-l">${n.logo}</span>${n.sub2[lang] ? `<span class="nw-l2">${n.sub2[lang]}</span>` : ''}</a>`
       + `<p class="nw-s">${n.sum[lang]}</p><span class="nw-m">${n.meta[lang]}</span>`
-      + `<a class="nw-go" href="${n.href}${lang === 'zh' && n.id === 'paw' ? '?lang=zh' : ''}">${n.id === 'paw' ? (zh ? '查看项目' : 'View project') : (zh ? '抢先试玩' : 'Play the preview')} <u aria-hidden="true">→</u></a></div><i class="brk tl"></i><i class="brk br"></i></article>`).join('') + `</div>`
-    + `<p class="nw-ft">${zh ? '点名字或按钮进入 · 点其他任何地方回到首页' : 'Click a name or button to go in · click anywhere else to return'}</p></div>`;
+      + `<a class="nw-go" href="${href}">${go} <u aria-hidden="true">→</u></a></div><i class="brk tl"></i><i class="brk br"></i></article>`;
+    }).join('') + `</div>`
+    + `<p class="nw-ft">${zh ? '点击项目名称或按钮进入 · 点空白处返回首页' : 'Select a name or button to open a project · click outside to return'}</p></div>`;
   // the heading, set in the site's own blocky pixel letters
-  const cv = newsEl.querySelector('.nw-title'), word = 'COMING SOON', px = narrow ? 6 : 9, g = cv.getContext('2d'); cv.width = (word.length * 4 - 1) * px; cv.height = 5 * px;
+  const cv = newsEl.querySelector('.nw-title'), word = 'LATEST NEWS', px = narrow ? 6 : 9, g = cv.getContext('2d'); cv.width = (word.length * 4 - 1) * px; cv.height = 5 * px;
   [...word].forEach((ch, k) => { const q = F35[ch]; if (!q) return; for (let b = 0; b < 15; b++) if (q[b] === '1') { g.fillStyle = k > 6 ? '#F2A65A' : '#EDE6D3'; g.fillRect((k * 4 + b % 3) * px, ((b / 3) | 0) * px, px - 1, px - 1); } }); }
-function setNews(open) { if (open === newsEl.classList.contains('on')) return; newsEl.classList.toggle('on', open); newsEl.inert = !open; if (open) { UI.sheet(true); const x = newsEl.querySelector('.nw-x'); if (x) x.focus({ preventScroll: true }); } else UI.sheet(false); }
-newsEl.addEventListener('click', (e) => { if (e.target.closest('.nw-logo,.nw-go')) return; setNews(false); });
+function setNews(open) { if (open === newsEl.classList.contains('on')) return; newsEl.classList.toggle('on', open); newsEl.inert = !open; if (open) { newsEl.scrollTop = 0; UI.sheet(true); const x = newsEl.querySelector('.nw-x'); if (x) x.focus({ preventScroll: true }); } else UI.sheet(false); }
+newsEl.addEventListener('click', (e) => { if (e.target.closest('a')) return; setNews(false); });
 document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-newsopen]')) setNews(true); });
 let newsShown = false; function newsAuto() { if (newsShown) return; newsShown = true; if (!sv.id && !cityMode && !/[?&]nonews\b/.test(location.search)) setTimeout(() => { if (!sv.id && !cityMode) setNews(true); }, 900); } // every time the page opens or is reloaded
 function buildIndex() {
