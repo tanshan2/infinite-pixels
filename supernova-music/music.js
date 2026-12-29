@@ -20,17 +20,96 @@
   const caption = document.getElementById('caption');
   const viewer = document.getElementById('viewer');
   const large = document.getElementById('large');
+  const zoom = document.getElementById('zoom');
+  const movie = document.getElementById('movie');
+  const demo = document.getElementById('demo');
+  const start = document.getElementById('start');
+  const chapter = document.getElementById('chapter');
+  const jump = chapter.parentElement;
+  const tracks = Array.from(chapter.options).slice(1);
+  const openVideo = document.getElementById('openVideo');
+  const filmTitle = caption.textContent;
+  let pendingTime = null;
+  let failed = false;
+
+  function updateTitle() {
+    if (movie.hidden) return;
+    const track = tracks.reduce((prev,opt) => Number(opt.value) <= demo.currentTime + .001 ? opt : prev, null);
+    const text = failed ? (english ? 'Video unavailable' : '视频加载失败') :
+      !start.hidden || demo.ended || !track ? filmTitle : track.text;
+    if (caption.textContent !== text) caption.textContent = text;
+  }
+  function showFallback() {
+    failed = true;
+    demo.controls = true;
+    start.hidden = true;
+    jump.hidden = true;
+    openVideo.hidden = movie.hidden;
+    openVideo.href = demo.currentSrc || 'silver-wing.mp4';
+    updateTitle();
+  }
+  function seekToChapter() {
+    if (pendingTime !== null && demo.readyState >= 1) {
+      demo.currentTime = pendingTime;
+      pendingTime = null;
+    }
+  }
+  function playMovie(time = null) {
+    if (failed) return;
+    start.hidden = true;
+    demo.controls = true;
+    if (time !== null) pendingTime = time;
+    seekToChapter();
+    const playing = demo.play();
+    if (playing) playing.catch(error => {
+      if (error.name === 'AbortError') return;
+      if (error.name === 'NotAllowedError') {
+        demo.controls = true;
+      } else showFallback();
+    });
+  }
+  demo.addEventListener('loadedmetadata', seekToChapter);
+  demo.addEventListener('timeupdate', updateTitle);
+  demo.addEventListener('ended', updateTitle);
+  demo.addEventListener('error', showFallback);
+  demo.querySelector('source:last-of-type').addEventListener('error', showFallback);
+  start.addEventListener('click', () => {
+    playMovie();
+    demo.focus({preventScroll: true});
+  });
+  chapter.addEventListener('change', () => {
+    if (!chapter.value) return;
+    playMovie(Number(chapter.value));
+    chapter.selectedIndex = 0;
+  });
+  demo.controls = false;
+  start.hidden = false;
+  jump.hidden = false;
+  document.querySelector('.tracks').hidden = false;
   function select(index) {
-    const label = previews[index][english ? 1 : 0];
+    const isMovie = index === 0;
+    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(index === i)));
+    document.body.dataset.track = String(Math.max(0,index - 1));
+    movie.hidden = !isMovie;
+    zoom.hidden = isMovie;
+    jump.hidden = !isMovie || failed;
+    openVideo.hidden = !isMovie || !failed;
+    if (isMovie) {
+      updateTitle();
+      return;
+    }
+    demo.pause();
+    const label = previews[index - 1][english ? 1 : 0];
     const file = tabs[index].dataset.file + '.webp';
     if (preview.getAttribute('src') !== file) preview.src = file;
-    preview.alt = (index === 0 ? 'Supernova · ' : '') + label;
+    preview.alt = (index === 1 ? 'Supernova · ' : '') + label;
     caption.textContent = label;
-    document.body.dataset.track = String(index);
-    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(index === i)));
   }
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('click', () => {
+      select(i);
+      if (i === 0 && demo.paused) playMovie();
+    });
     tab.addEventListener('keydown', event => {
       if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
       event.preventDefault();
@@ -40,7 +119,7 @@
     });
   });
   select(0);
-  document.getElementById('zoom').addEventListener('click', () => {
+  zoom.addEventListener('click', () => {
     large.src = preview.src;
     large.alt = preview.alt;
     if (viewer.showModal) viewer.showModal();
