@@ -5414,7 +5414,35 @@ requestAnimationFrame((n) => { last = n; frame(n); });
 .ip-insights.btn:hover,.ip-insights.btn:focus-visible{color:#fff;border-color:var(--cyan);background:rgba(16,42,54,.96)}
 #newsOv .ip-insights{position:fixed;left:max(18px,env(safe-area-inset-left));top:calc(18px + var(--st));z-index:2}
 #app.cine header .ip-insights,#app.svmode header .ip-insights,#app:has(#lm.on) header .ip-insights{display:none}
-@media(max-width:720px){header .ip-insights.btn{position:absolute;top:56px;left:0}.ip-insights.btn{padding:0 10px;height:34px;font-size:12px}}
+header.hud.tl:has(.ip-insights){flex-direction:row;align-items:center}
+header.hud.tl .ip-insights{align-self:center}
+@media(max-width:940px){
+ header.hud.tl:has(.ip-insights){gap:2px}
+ header.hud.tl:has(.ip-insights) .brand{width:22px}
+ header.hud.tl:has(.ip-insights) .brand span{display:none}
+ header .ip-insights.btn{padding:0 8px;height:34px;font-size:12px;letter-spacing:.04em}
+ header.hud.tl:has(.ip-insights) + .console .cs{padding-inline:9px}
+}
+@media(max-width:630px){
+ header .ip-insights.btn svg{display:none}
+ header .ip-insights.btn{padding:0 6px}
+ header .ip-insights:lang(en) span{font-size:0;letter-spacing:0}
+ header .ip-insights:lang(en) span:after{content:'Stats';font-size:13px}
+ header.hud.tl:has(.ip-insights) + .console .cs{padding-inline:clamp(2px,calc(10vw - 35px),9px);gap:4px}
+}
+@media(max-width:380px){
+ header.hud.tl:has(.ip-insights){left:8px}
+ header.hud.tl:has(.ip-insights) + .console{right:8px}
+ header.hud.tl:has(.ip-insights) + .console .cs .k{display:none}
+}
+@media(max-width:520px){
+ header.hud.tl:has(.ip-insights):lang(en) + .console .cs .k{display:none}
+ header.hud.tl:has(.ip-insights):lang(en) + .console .cs .v{letter-spacing:0}
+}
+@media(max-width:360px){
+ header.hud.tl:has(.ip-insights) + .console .cs.nav u{display:none}
+ header.hud.tl:has(.ip-insights) + .console #langBtn b{padding-inline:3px}
+}
 </style>
 <script>
 // Only a per-browser UI preference. The destination enforces private access itself.
@@ -5461,6 +5489,7 @@ requestAnimationFrame((n) => { last = n; frame(n); });
     function place() {
       const zh=document.documentElement.lang.startsWith('zh');
       link.lastElementChild.textContent=zh?'下载统计':'Download stats';
+      link.setAttribute('aria-label',link.lastElementChild.textContent);
       link.title=zh?'Supernova Studio · 站长后台':'Supernova Studio · Private dashboard';
       const parent=dialog.classList.contains('on') ? dialog.querySelector('.nw-in') : start;
       if(parent && link.parentNode!==parent)parent.append(link);
