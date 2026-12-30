@@ -22,7 +22,7 @@
   function choosePlatform(choice) {
     const current = macAvailable && choice === 'mac' ? 'mac' : 'windows';
     const release = 'https://github.com/tanshan2/infinite-pixels/releases/';
-    const tag = 'supernova-studio-v2.4.1';
+    const tag = 'supernova-studio-v2.4.2';
     document.querySelector('.hash').href = release + 'download/' + tag + '/SHA256SUMS.txt';
     document.querySelector('footer a').href = release + 'tag/' + tag;
     platforms.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.platform === current)));
