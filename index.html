@@ -5408,5 +5408,93 @@ requestAnimationFrame((n) => { last = n; frame(n); });
 })();
 </script>
 
+<style>
+.ip-insights.btn{align-self:flex-start;height:36px;min-width:0;gap:8px;padding:0 12px;border:1px solid rgba(98,189,221,.52);background:rgba(6,15,20,.92);color:#a2def5;text-decoration:none;white-space:nowrap;font:550 13px/1 var(--f-body);letter-spacing:.07em;cursor:pointer;pointer-events:auto}
+.ip-insights.btn svg{color:var(--cyan)}
+.ip-insights.btn:hover,.ip-insights.btn:focus-visible{color:#fff;border-color:var(--cyan);background:rgba(16,42,54,.96)}
+#newsOv .ip-insights{position:fixed;left:max(18px,env(safe-area-inset-left));top:calc(18px + var(--st));z-index:2}
+#app.cine header .ip-insights,#app.svmode header .ip-insights,#app:has(#lm.on) header .ip-insights{display:none}
+@media(max-width:720px){header .ip-insights.btn{position:absolute;top:56px;left:0}.ip-insights.btn{padding:0 10px;height:34px;font-size:12px}}
+</style>
+<script>
+// Only a per-browser UI preference. The destination enforces private access itself.
+(() => {
+  'use strict';
+  if (location.origin !== 'https://infinitepixels.studio') return;
+  const host = 'https://supernova-studio-insights.reflectivefig6.chatgpt.site';
+  const verifier = {"key_ops":["verify"],"ext":true,"kty":"EC","x":"7eeIoUXx5EzmgKTEPJ17xb19yI3PKQ9_bX1UEV7rZCI","y":"F_u0ekPu9IInDvyyWzAEIj4E0cPrP67qmXZronIHQ8I","crv":"P-256"};
+  const key = 'ip.home.shortcut.v1', pending = key + '.pending';
+  const fragment = location.hash;
+  const isGrant = fragment.startsWith('#ip-display=');
+  const pin = fragment === '#ip-pin', unpin = fragment === '#ip-unpin';
+  if (pin || unpin || isGrant) history.replaceState(history.state, '', location.pathname + location.search);
+  const makeID = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, '0')).join('');
+  function begin() {
+    const challenge = makeID();
+    try { sessionStorage.setItem(pending, JSON.stringify({challenge, time:Date.now()})); }
+    catch { location.replace(host + '/');return; }
+    const lang = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
+    location.replace(host + '/home-entry?lang=' + lang + '&challenge=' + challenge);
+  }
+  async function valid(saved) {
+    if (!saved || !/^[0-9a-f]{64}$/.test(saved.challenge)) return false;
+    const parts = /^(\d{13})\.([A-Za-z0-9_-]{86})$/.exec(saved.receipt);
+    if (!parts || Number(parts[1]) <= Date.now()) return false;
+    const sig = Uint8Array.from(atob(parts[2].replace(/-/g,'+').replace(/_/g,'/')+'=='), c => c.charCodeAt(0));
+    const pub = await crypto.subtle.importKey('jwk',verifier,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+    const msg = new TextEncoder().encode(['ip-home-display-v1',saved.challenge,parts[1]].join('.'));
+    return crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,sig,msg);
+  }
+  let link, watcher, revision = 0;
+  function detach() {
+    watcher?.disconnect(); watcher=null;
+    link?.remove(); link=null;
+  }
+  function attach() {
+    if (link) return;
+    const start=document.querySelector('header.hud.tl'), dialog=document.getElementById('newsOv');
+    if (!start || !dialog) return;
+    link=document.createElement('a');
+    link.href=host+'/'; link.target='_blank'; link.rel='noopener noreferrer';
+    link.className='btn ip-insights';
+    link.innerHTML='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M1 8h3v6H1zM6.5 2h3v12h-3zM12 5h3v9h-3z"/></svg><span></span>';
+    function place() {
+      const zh=document.documentElement.lang.startsWith('zh');
+      link.lastElementChild.textContent=zh?'下载统计':'Download stats';
+      link.title=zh?'Supernova Studio · 站长后台':'Supernova Studio · Private dashboard';
+      const parent=dialog.classList.contains('on') ? dialog.querySelector('.nw-in') : start;
+      if(parent && link.parentNode!==parent)parent.append(link);
+    }
+    watcher=new MutationObserver(place);
+    watcher.observe(dialog,{childList:true,attributes:true,attributeFilter:['class']});
+    watcher.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    place();
+  }
+  async function refresh(enroll=false) {
+    const seq=++revision;
+    try {
+      if (enroll) {
+        const state=JSON.parse(sessionStorage.getItem(pending));
+        sessionStorage.removeItem(pending);
+        if (state && Date.now()-state.time<900000) {
+          const saved={challenge:state.challenge,receipt:fragment.slice('#ip-display='.length)};
+          if (await valid(saved) && seq===revision) localStorage.setItem(key,JSON.stringify(saved));
+        }
+      }
+      const approved=await valid(JSON.parse(localStorage.getItem(key)));
+      if(seq===revision)approved?attach():detach();
+    } catch { if(seq===revision)detach(); }
+  }
+  if (pin) { begin();return; }
+  if (unpin) {try {localStorage.removeItem(key);sessionStorage.removeItem(pending)}catch{}}
+  addEventListener('keydown', e=>{
+    if(e.code!=='KeyD'||!e.shiftKey||!e.altKey||e.ctrlKey||e.metaKey||e.repeat||!e.isTrusted||e.target?.closest?.('input,textarea,[contenteditable]'))return;
+    e.preventDefault();e.stopImmediatePropagation();begin();
+  },true);
+  addEventListener('storage',e=>{if(!e.key||e.key===key)refresh()});
+  addEventListener('pageshow',e=>{if(e.persisted)refresh()});
+  refresh(isGrant);
+})();
+</script>
 </body>
 </html>
