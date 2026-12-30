@@ -2560,8 +2560,8 @@ const PARADISE_CH1_EN = ['The friend pulled up where the streets of the old town
   'Elliott stood by the door and waited for her to go out first. He opened the notebook again and saw the unfinished blank page. His pen hung over the paper, and even when the woman on duty took back the ballpoint she had lent him, it never came down.'];
 // real works, as they are added. What is not known yet (cover art, description, role) stays "to be added" on the card
 const WORKS = {
-  supernova: { zh: 'Supernova Music', en: 'Supernova Music', sum: { zh: '我做的 aespa 主题播放器，能连接 QQ 音乐。切歌时，唱片、专辑合照和动效跟着换，歌词还能悬浮在桌面上。', en: 'My aespa player connects to QQ Music. Each song brings a new record, album scene and animation, with lyrics that float above your other windows.' },
-    host: { zh: '桌面播放器 · v1.1.0', en: 'Desktop player · v1.1.0' }, go: { zh: '下载播放器', en: 'Download player' },
+  supernova: { zh: 'Supernova Studio', en: 'Supernova Studio', sum: { zh: '我为 aespa 歌迷做的播放器。登录 QQ 音乐，从 45 首精选或自己的歌单里点歌，把金属质感的歌词拖到桌面上，调好大小再锁定。支持 Mac 和 Windows。', en: 'My desktop player for aespa fans on Mac and Windows. Sign in to QQ Music, play from your playlists or 45 picks, then resize and pin metallic lyrics anywhere on your desktop.' },
+    host: { zh: '桌面播放器 · v2.4.0', en: 'Desktop player · v2.4.0' }, go: { zh: '下载播放器', en: 'Download player' },
     url: { zh: 'supernova-music/?lang=zh', en: 'supernova-music/?lang=en' }, role: { zh: '个人项目', en: 'Personal project' },
     contrib: { zh: '播放器界面、歌曲动效、歌词同步', en: 'Player interface, song animations and lyric sync' },
     img: { zh: 'supernova', en: 'supernova' }, shot: { zh: '播放器截图', en: 'Player screenshot' } },
@@ -3371,7 +3371,7 @@ function dynFeatured(g, R, tt) {
   for (let i = 0; i < 9; i++) { const p = ((tt * 0.05 + hash2(i, 3)) % 1); g.globalAlpha = 0.5 * Math.sin(PI * p); R(Math.round(160 + (hash2(i, 9) - 0.5) * 70 * (0.3 + p)), Math.round(140 - p * 120), 1, 1, '#FFF1CF'); } g.globalAlpha = 1;
 }
 ROOMS.featured = { build: buildRoomFeatured, pre: preFeatured, dyn: dynFeatured, base: null, fixed: true, bg: '#131726', home: 160, start: 160,
-  lead: { zh: '最前面是我做的 aespa 主题播放器 Supernova Music，点开可以看演示、下载播放器。往后转，还有宠物定制品牌 PAW & THREAD、我为香港一家金融公司做的两支 AI 广告，以及游戏《你好，新朋友！》和《摸鱼》。', en: 'First up is Supernova Music, my aespa player. Open it to watch the demo or download the player. Spin further for PAW & THREAD, a personalised pet brand, two AI ads I made for a financial company in Hong Kong, and two games, “Hello, New Friend!” and “Feedfish”.' },
+  lead: { zh: '最前面是我做的 aespa 主题播放器 Supernova Studio，点开可以看演示、下载播放器。往后转，还有宠物定制品牌 PAW & THREAD、我为香港一家金融公司做的两支 AI 广告，以及游戏《你好，新朋友！》和《摸鱼》。', en: 'First up is Supernova Studio, my aespa player. Open it to watch the demo or download the player. Spin further for PAW & THREAD, a personalised pet brand, two AI ads I made for a financial company in Hong Kong, and two games, “Hello, New Friend!” and “Feedfish”.' },
   hint: { zh: '按住左右拖动，把作品转到面前 · 点正面那件看详情', en: 'Drag sideways to bring a work round · click the one in front for details' },
   secs: FEAT.map((kind) => [0, WORKS[kind] ? WORKS[kind].zh : '[作品名称]', WORKS[kind] ? WORKS[kind].en : '[Work title]']),
   hots: FEAT.map((kind, i) => ({ id: 'w' + (i + 1), i: i + 1, ...(WORKS[kind] ? { work: WORKS[kind] } : { img: kind }), rect: [-500, -500, 1, 1], screen: [0, 0, 92, 62], tag: [-999, -999] })),
@@ -4923,7 +4923,7 @@ function newsHTML() { const zh = lang === 'zh';
   return `<button class="news-pill" type="button" data-newsopen><b class="pulse"></b><span class="k">NEWS · ${String(NEWS.length).padStart(2, '0')}</span><span>${zh ? '《破烂舰队》开放试玩' : 'Play the Junk Navy demo'}</span><u aria-hidden="true">→</u></button>`; }
 // Project links lead to their own pages. Esc or a click outside the links returns home.
 const NEWS = [
-  { id: 'supernova', live: true, href: WORKS.supernova.url, go: WORKS.supernova.go, img: IMG.supernova, logo: 'Supernova <em>Music</em>', sub2: { zh: '', en: '' },
+  { id: 'supernova', live: true, href: WORKS.supernova.url, go: WORKS.supernova.go, img: IMG.supernova, logo: 'Supernova <em>Studio</em>', sub2: { zh: '', en: '' },
     meta: WORKS.supernova.host, sum: WORKS.supernova.sum },
   { id: 'paw', href: 'paw-thread.html', img: 'assets/paw-thread/keychain-poster.jpg', logo: 'PAW <em>&amp;</em> THREAD', sub2: { zh: '', en: '' },
     meta: { zh: '宠物定制品牌 · Shopify 独立站 · 美国 / 加拿大', en: 'Pet brand · Shopify store · US / Canada' },

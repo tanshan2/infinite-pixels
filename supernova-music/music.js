@@ -4,11 +4,11 @@
   const english = document.documentElement.lang === 'en';
   if (english) {
     document.getElementById('macHelp').href = 'https://support.apple.com/en-us/102445';
-    document.title = 'Supernova Music · aespa Silver Wing | Infinite Pixels';
+    document.title = 'Supernova Studio · aespa Silver Wing | Infinite Pixels';
     document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset.en; });
     document.querySelectorAll('[data-label]').forEach(el => el.setAttribute('aria-label', el.dataset.label));
     document.querySelectorAll('[data-home]').forEach(el => { el.href = '../?lang=en'; });
-    document.querySelector('.runtime').href = 'https://developer.microsoft.com/en-us/microsoft-edge/webview2/';
+
   }
   document.querySelector('.switch a[lang="' + document.documentElement.lang + '"]').setAttribute('aria-current','page');
   // Choose the desktop build locally. iPadOS can report a Mac platform.
@@ -22,7 +22,7 @@
   function choosePlatform(choice) {
     const current = macAvailable && choice === 'mac' ? 'mac' : 'windows';
     const release = 'https://github.com/tanshan2/infinite-pixels/releases/';
-    const tag = current === 'mac' ? 'supernova-music-mac-v1.1.0' : 'supernova-music-v1.1.0';
+    const tag = 'supernova-studio-v2.4.0';
     document.querySelector('.hash').href = release + 'download/' + tag + '/SHA256SUMS.txt';
     document.querySelector('footer a').href = release + 'tag/' + tag;
     platforms.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.platform === current)));
@@ -162,4 +162,56 @@
     else window.location.assign(preview.src);
   });
   viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+})();
+
+(() => {
+  const $ = id => document.getElementById(id);
+  const word = $('word'), field = $('field'), pin = $('pin');
+  const en = document.documentElement.lang === 'en';
+  const looks = Array.from($('looks').querySelectorAll('button'));
+  let size = 32, locked = false, x = .5, y = .5, drag = null;
+  const constrain = (n, r) => Math.min(1-r, Math.max(r,n));
+  function place() {
+    if (!field.clientWidth || !field.clientHeight) return;
+    word.style.left = 100*constrain(x, word.offsetWidth/(2*field.clientWidth))+'%';
+    word.style.top = 100*constrain(y, word.offsetHeight/(2*field.clientHeight))+'%';
+  }
+  function resize(step) {
+    size = Math.min(72,Math.max(16,size+step));
+    $('size').value = size;
+    $('smaller').disabled = size <= 16;
+    $('larger').disabled = size >= 72;
+    word.style.width = Math.min(98,size*1.375)+'%';
+    place();
+  }
+  word.addEventListener('load',place);
+  window.addEventListener('resize',place);
+  $('smaller').onclick = () => resize(-2);
+  $('larger').onclick = () => resize(2);
+  looks.forEach((el,i) => el.onclick = () => {
+    word.src = 'caption-'+i+'.png';
+    looks.forEach(t=>t.setAttribute('aria-pressed',String(el===t)));
+  });
+  pin.onclick = () => {
+    locked = !locked;
+    drag = null;
+    field.classList.toggle('fixed',locked);
+    pin.setAttribute('aria-pressed',String(locked));
+    pin.textContent = en ? (locked?'Unlock':'Lock') : (locked?'解锁':'锁定');
+  };
+  word.onpointerdown = e => {
+    if(locked || !e.isPrimary || e.button !== 0)return;
+    const r = word.getBoundingClientRect();
+    drag = {id:e.pointerId,dx:e.clientX-r.x-r.width/2,dy:e.clientY-r.y-r.height/2};
+    word.setPointerCapture(e.pointerId);
+  };
+  word.onpointermove = e => {
+    if (locked || drag?.id !== e.pointerId) return;
+    const r=field.getBoundingClientRect();
+    x=constrain((e.clientX-r.x-drag.dx)/r.width,word.offsetWidth/(2*r.width));
+    y=constrain((e.clientY-r.y-drag.dy)/r.height,word.offsetHeight/(2*r.height));
+    place();
+  };
+  word.onlostpointercapture = () => { drag=null; };
+  resize(0);
 })();

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090a10">
-<title>Supernova Music · aespa 银翼版 | Infinite Pixels</title>
-<meta name="description" content="下载 Supernova Music 1.1.0 Windows 标准版或 Mac 测试版，体验 aespa 专辑画面、成员小卡、逐曲动效和悬浮桌面歌词。观看 11 首切歌演示。">
+<title>Supernova Studio · aespa 银翼版 | Infinite Pixels</title>
+<meta name="description" content="下载 Supernova Studio 2.4.0，内附 Mac 和 Windows 安装教程。登录 QQ 音乐，从 aespa 精选和歌单点歌，调节并锁定金属感桌面歌词。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Supernova Music · aespa × QQ 音乐">
-<meta property="og:description" content="专辑换景、成员照片和桌面歌词 · Supernova Music 1.1.0">
+<meta property="og:title" content="Supernova Studio · aespa × QQ 音乐">
+<meta property="og:description" content="专辑换景、成员照片和桌面歌词 · Supernova Studio 2.4.0">
 <meta property="og:url" content="https://infinitepixels.studio/supernova-music/">
 <meta property="og:image" content="https://infinitepixels.studio/supernova-music/preview.webp">
 <meta property="og:image:width" content="1600">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://infinitepixels.studio/supernova-music/">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="music.css?v=111">
+<link rel="stylesheet" href="music.css?v=240">
 <script>if(new URLSearchParams(location.search).get('lang')==='en')document.documentElement.lang='en';</script>
 </head>
 <body data-track="0">
@@ -33,33 +33,29 @@
  <div class="wrap stage">
   <div class="identity">
    <div class="edition"><img width="42" height="42" src="icon.png" alt=""><b>aespa</b> <span>×</span> <strong data-en="QQ Music">QQ 音乐</strong></div>
-   <h1 id="title"><img width="1640" height="316" src="wordmark.png" alt="Supernova"> <span>Music</span></h1>
-   <p class="intro" data-en="A desktop player for aespa fans. Switch songs to change the album scene, pick a member portrait and keep the lyrics above your other windows, lit in the album’s colours.">为 aespa 歌迷做的桌面播放器。切歌时，专辑合照和动效跟着换。点小卡看成员个人照，切到其他窗口时，悬浮歌词也会随专辑色逐句亮起。</p>
+   <h1 id="title"><img width="1640" height="316" src="wordmark.png" alt="Supernova"> <span>Studio</span></h1>
+   <p class="intro" data-en="Sign in to QQ Music and play from your playlists or 45 aespa and solo picks. Choose a metallic lyric style, adjust the size, then lock the lyrics in place above your windows.">登录 QQ 音乐，从你的歌单或 45 首 aespa 与成员精选里点歌。选一款金属质感的桌面歌词，调好大小，拖到喜欢的位置，再轻点锁定。</p>
   </div>
   <div class="download" id="download">
-   <div class="platforms" role="group" aria-label="选择电脑系统" data-label="Choose a desktop platform" hidden>
-    <button type="button" data-platform="windows" aria-pressed="true" aria-controls="windowsDownload">Windows <small data-en="Standard">标准版</small></button>
-    <button type="button" data-platform="mac" aria-pressed="false" aria-controls="macDownload">Mac <small data-en="Beta">测试版</small></button>
+   <div class="platforms" role="group" aria-label="选择电脑系统" data-label="Choose your platform" hidden>
+    <button type="button" data-platform="windows" aria-pressed="true" aria-controls="windowsDownload">Windows <small>x64</small></button>
+    <button type="button" data-platform="mac" aria-pressed="false" aria-controls="macDownload">Mac <small data-en="Universal">通用版</small></button>
    </div>
    <div data-system="windows" id="windowsDownload">
     <div class="buttons">
-    <a id="setup" class="primary" href="https://github.com/tanshan2/infinite-pixels/releases/download/supernova-music-v1.1.0/SupernovaMusic-Windows-x64-Setup.msi">
-     <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M0 0h9v9H0zm11 0h9v9h-9zM0 11h9v9H0zm11 0h9v9h-9z"/></svg>
-     <span data-en="Download for Windows">下载 Windows 版</span></a>
-    <a id="portable" href="https://github.com/tanshan2/infinite-pixels/releases/download/supernova-music-v1.1.0/SupernovaMusic-Windows-x64-Portable.zip"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 1v12M5 8l5 5 5-5M2 13v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-en="Portable ZIP">免安装 ZIP</span></a>
+     <a class="primary" id="setup" href="https://github.com/tanshan2/infinite-pixels/releases/download/supernova-studio-v2.4.0/Supernova-Studio-2.4.0-Windows-x64.zip"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 1v12M5 8l5 5 5-5M2 13v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-en="Get Windows ZIP">下载 Windows 版</span></a>
+     <a href="Supernova-Studio-2.4.0-Windows-Guide.pdf" target="_blank" rel="noopener"><span data-en="Guide (中文) ↗">安装教程 ↗</span></a>
     </div>
-    <p class="meta">v1.1.0 &nbsp;·&nbsp; Windows 10 / 11 x64</p>
-    <p class="requirement" data-en="Requires QQ Music for Windows and WebView2. Both packages are unsigned.">需安装 QQ 音乐电脑版和 WebView2。安装版与免安装版均未签名。</p>
+    <p class="meta">v2.4.0 · Windows 10 / 11 x64 · ZIP</p>
+    <p class="requirement" data-en="Unsigned portable beta. Not yet tested on a Windows PC. Extract all files first. Includes a Chinese PDF guide.">免安装测试版，未签名，尚未在 Windows 实机验证。请先完整解压，包内附中文图文教程。</p>
    </div>
    <div data-system="mac" id="macDownload" hidden>
     <div class="buttons">
-     <a id="macZip" class="primary" href="https://github.com/tanshan2/infinite-pixels/releases/download/supernova-music-mac-v1.1.0/SupernovaMusic-macOS-Universal.zip">
-      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M1 20h22M12 7v7m-3-3 3 3 3-3"/></svg>
-      <span data-en="Download Mac beta · ZIP">下载 Mac 测试版 · ZIP</span>
-     </a>
+     <a class="primary" id="macZip" href="https://github.com/tanshan2/infinite-pixels/releases/download/supernova-studio-v2.4.0/Supernova-Studio-2.4.0-Mac.zip"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 1v12M5 8l5 5 5-5M2 13v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-en="Get Mac ZIP">下载 Mac 版</span></a>
+     <a href="Supernova-Studio-2.4.0-Mac-Guide.pdf" target="_blank" rel="noopener"><span data-en="Guide (中文) ↗">安装教程 ↗</span></a>
     </div>
-    <p class="meta">v1.1.0 &nbsp;·&nbsp; macOS 14+ &nbsp;·&nbsp; Apple silicon / Intel</p>
-    <p class="requirement"><span data-en="No Developer ID signature or Apple notarization. macOS may block the app.">测试版未经开发者 ID 签名和 Apple 公证，macOS 可能会阻止打开。</span> <a id="macHelp" href="https://support.apple.com/zh-cn/102445" data-en="Apple’s guide ↗">Apple 说明 ↗</a></p>
+    <p class="meta">v2.4.0 · macOS 14+ · Apple silicon / Intel · ZIP</p>
+    <p class="requirement" data-en="Universal beta without a Developer ID signature or Apple notarization. Includes a Chinese PDF guide.">通用测试版，未使用开发者 ID 签名，未经 Apple 公证。包内附中文图文教程。</p>
    </div>
   </div>
   <figure>
@@ -104,45 +100,55 @@
      </select></label>
      <a href="silver-wing.mp4" id="openVideo" data-en="Open MP4 ↗" hidden>打开 MP4 ↗</a>
     </div>
+    <p class="archive" data-en="Earlier theme demo. See the 2.4.0 guide for current controls.">演示为早期主题画面，新版操作请看 2.4.0 安装教程。</p>
    </figcaption>
   </figure>
  </div>
 </section>
+<section class="wrap try" aria-labelledby="sampleHead">
+ <div>
+  <h2 id="sampleHead" data-en="Try desktop lyrics">试试桌面歌词</h2>
+  <p data-en="Choose a finish and drag the word in the preview. Use + or − to resize it, then lock its position.">选一款字效，在预览区拖动字样。用加减号调大小，调好后点锁定。</p>
+ </div>
+ <div class="sandbox">
+  <div id="field"><img id="word" src="caption-0.png" draggable="false" alt="Supernova"></div>
+  <div class="dials">
+   <div id="looks" role="group" aria-label="歌词样式" data-label="Lyric styles"><button type="button" aria-pressed="true" data-en="Chrome">液态银</button><button type="button" aria-pressed="false" data-en="Onyx">黑曜</button><button type="button" aria-pressed="false" data-en="Original">原声</button></div>
+   <div class="stepper"><button id="smaller" type="button" aria-label="缩小" data-label="Smaller">−</button><output id="size" aria-live="polite">32</output><button id="larger" type="button" aria-label="放大" data-label="Larger">+</button></div>
+   <button id="pin" type="button" aria-pressed="false" data-en="Lock">锁定</button>
+  </div>
+ </div>
+</section>
 <section class="wrap help">
- <div class="side"><h2 data-en="Getting started">使用说明</h2><a class="hash" href="https://github.com/tanshan2/infinite-pixels/releases/download/supernova-music-v1.1.0/SHA256SUMS.txt"><span data-en="SHA-256 checksums">SHA-256 校验值</span> ↓</a></div>
+ <div class="side"><h2 data-en="Getting started">安装与使用</h2><a class="hash" href="https://github.com/tanshan2/infinite-pixels/releases/download/supernova-studio-v2.4.0/SHA256SUMS.txt"><span data-en="SHA-256 checksums">SHA-256 校验值</span> ↓</a></div>
  <div class="questions">
-  <details open>
-   <summary data-en="How do I start listening?">第一次打开，怎么开始听歌？</summary>
-   <p data-system="windows" data-en="Play a track in QQ Music for Windows using your own account. Run the MSI installer and open Supernova Music, or extract the entire ZIP and run SupernovaMusic.exe. Your playlists, membership and playback stay in QQ Music.">先用自己的账号在 QQ 音乐电脑版播放一首歌。安装版双击 MSI，安装后从桌面打开 Supernova Music。免安装版完整解压后运行 SupernovaMusic.exe。歌单、会员和播放都由原版 QQ 音乐管理。</p>
-   <p data-system="mac" hidden data-en="Extract the ZIP and open Supernova Music. Press ⌘O to choose a local audio file. To use QQ Music for Mac, choose a playlist and start playing in QQ Music, then select Connect QQ Music in Supernova Music.">解压 ZIP，打开 Supernova Music。按 ⌘O 选择本地音频。也可以先在 Mac 版 QQ 音乐里选好歌单、开始播放，再回到播放器点「连接 QQ 音乐」。</p>
+  <details open><summary data-en="How do I open Studio?">下载后，怎么打开？</summary>
+   <p data-system="windows" data-en="Press Windows + E. In Downloads, right-click the ZIP, choose Extract All and open the extracted folder. Double-click Supernova Studio.exe and keep all the files together.">按 Windows 键和 E 键打开文件资源管理器，在「下载」里右键点击 ZIP，选择「全部解压缩」。打开解压后的文件夹，双击 Supernova Studio.exe。请保留同一文件夹内的所有文件。</p>
+   <p data-system="mac" hidden data-en="Double-click the ZIP in Downloads. Drag Supernova Studio to Applications and open it there.">在访达的「下载」里双击 ZIP，把 Supernova Studio 拖进「应用程序」，然后从那里打开。</p>
+   <p data-en="Quit older versions first. The included PDF is in Chinese. Stop if you see a security warning or cannot verify the source. Keep system protections enabled.">更新前先退出旧版。安装包内附「先读我」图文教程。遇到风险提示或来源不明时，请停止安装，不要关闭系统防护。</p>
+   <a class="runtime" data-system="mac" hidden id="macHelp" href="https://support.apple.com/zh-cn/102445" data-en="Apple’s guide to opening apps safely ↗">Apple 安全打开应用指南 ↗</a>
   </details>
-  <details open>
-   <summary data-en="How do I show bilingual desktop lyrics?">怎么打开双语桌面歌词？</summary>
-   <p data-system="windows" data-en="Turn on Desktop Lyrics and Translation in QQ Music first. In Supernova Music, open Customize → Desktop Lyrics and enable translation. A second line appears when QQ Music provides one. The QQ Music overlay moves out of view while Supernova displays it and returns when you turn off the overlay or quit.">先开启 QQ 音乐的「桌面歌词」和「翻译」，再到 Supernova Music 的「定制 → 桌面歌词」开启歌词和译文。歌曲有译文时会显示双语。接管显示期间，原版歌词窗会暂时移出屏幕。关闭悬浮歌词或退出播放器后，原版歌词窗会自动回到原位。</p>
-   <p data-system="mac" hidden data-en="Press ⌘L to load an LRC file for the current track. Lines with matching timestamps appear together. Press ⌘D to toggle desktop lyrics. If two sets appear, turn off QQ Music’s overlay manually.">按 ⌘L 导入当前歌曲的 LRC 歌词。原文和译文使用相同时间戳时可双语显示。按 ⌘D 开关悬浮歌词。Mac 测试版暂不自动隐藏原版歌词，出现两套时，请手动关闭 QQ 音乐的桌面歌词。</p>
-   <p data-en="Drag the lyrics into place. Lock them to let clicks pass through to other apps. In Customize → Desktop Lyrics, unlock or reset the position and adjust the type size.">拖动歌词调整位置。锁定后，鼠标点击会穿透到下方窗口。回到「定制 → 桌面歌词」可以解锁、重置位置或调整字号。</p>
+  <details open><summary data-en="How do I sign in and play a playlist?">怎样登录和播放歌单？</summary>
+   <p data-en="Choose QQ 登录 and sign in with your own account on QQ Music. Go back to 主题播放 for the aespa picks, or open a playlist and choose 播放全部 to play its tracks in order. Filtering narrows the queue. Enter a lyric and select 搜歌词 to search.">点「QQ 登录」，在 QQ 音乐官网用自己的账号扫码。回到「主题播放」，打开「aespa 专区」里的「精选」，或在「我的歌单」里选一张，点「播放全部」。筛选后只会播放匹配的歌曲。输入一句歌词后，点「搜歌词」也能找歌。</p>
   </details>
-  <details>
-   <summary data-en="Which tracks have custom scenes?">哪些歌有专属画面？</summary>
-   <p data-en="76 aespa and member recordings have scenes timed to the song. Choose Auto in settings. The player includes 18 photo sets and 72 portraits. Rich Man uses a photo filmstrip. No songs or music videos are bundled.">在「定制」里选择「自动」，76 首 aespa 和成员相关曲目会随进度切换分镜。内置 18 组专辑照片和 72 张个人照。《Rich Man》使用照片胶片。下载包不含歌曲音频或 MV。</p>
+  <details><summary data-en="How do I resize or unlock lyrics?">如何调节、锁定或找回桌面歌词？</summary>
+   <p data-en="In 主题播放, select the sparkle at the bottom. Choose a style and set the size from 16 to 72 with − and +. Drag the lyrics into place. Lock them to click through to windows below. Click the lock again to unlock, or use 重置位置 to reset.">在「主题播放」底部点星芒，选择特效。点字号旁的 − 或 + 可在 16 到 72 之间调整。按住歌词拖动，点锁图标后，鼠标就能点到歌词下面的窗口。再点一次解锁。找不到歌词时可点「重置位置」。</p>
+   <p data-system="mac" hidden data-en="Press ⌘D in Studio to toggle desktop lyrics.">在 Studio 里按 ⌘D 开关桌面歌词。</p>
+   <p data-system="windows" data-en="Press Ctrl+D in Studio to toggle desktop lyrics.">在 Studio 里按 Ctrl+D 开关桌面歌词。</p>
   </details>
-  <details data-system="windows">
-   <summary data-en="What if the player or lyrics won’t load?">打不开界面或歌词不同步怎么办？</summary>
-   <p data-en="This version targets QQ Music for Windows 21.11. Restore the main QQ Music window, exit compact mode and refresh the playlist or resync lyrics. Word timing is estimated. If the interface won’t load, check the Microsoft runtime below.">此版本按 QQ 音乐电脑版 21.11 适配。请展开原版主窗口，退出精简模式后刷新歌单，或在歌词页点「重同步」。逐词时间为估算值。界面无法加载时，请检查是否安装了以下微软运行时。</p>
-   <a class="runtime" href="https://developer.microsoft.com/zh-cn/microsoft-edge/webview2/" target="_blank" rel="noopener noreferrer">Microsoft Edge WebView2 Runtime ↗</a>
-  </details>
-  <details data-system="mac" hidden open>
-   <summary data-en="What does the Mac beta support?">Mac 测试版能同步哪些内容？</summary>
-   <p data-en="Accessibility permission is optional. Grant it to connect QQ Music for Mac. Supernova can use only the track information and playback controls that QQ Music makes available. Choose playlists in QQ Music. Support varies by client version. Local audio and LRC files work without this permission.">连接 Mac 版 QQ 音乐需要「辅助功能」权限，你可以选择是否授权。播放器只能同步 QQ 音乐提供的歌曲信息和播放控件，歌单仍需在 QQ 音乐中选择。不同客户端版本的支持情况会有差异。本地音频和 LRC 歌词无需此权限。</p>
+  <details><summary data-en="Why are some songs missing?">为什么歌单只有几首？</summary>
+   <p data-en="Streaming requires an internet connection. QQ Music may show only part of a playlist online. 播放已载入 plays just the loaded tracks. Membership, rights and region can affect playback, and some songs lack timed lyrics.">播放需要联网，QQ 音乐官网可能只显示歌单中的一部分。「播放已载入」只会连播当前读到的曲目。会员、版权和地区会影响播放，部分歌曲没有同步歌词。</p>
+   <p data-system="mac" hidden data-en="For optional Mac import, open QQ Music for Mac with the same account, then use 我喜欢 → 同步曲库 in Studio. Grant access only to QQ Music. Cancel if access can only be granted for the entire Mac. You can close the client after import.">想导入更多歌曲，可在 Mac 版 QQ 音乐登录相同账号，展开主窗口，回 Studio 点「我喜欢」里的「同步曲库」。未授权只影响这项导入。只允许访问 QQ 音乐，若系统只能授权整台电脑，请取消。导入完成可关闭客户端。</p>
+   <p data-system="windows" data-en="The Windows beta shows only playlists and tracks available on the website. Review and finish management actions on QQ Music itself.">Windows 测试版只读取官网显示的歌单。移除歌曲等管理操作需要你在官网核对并完成。</p>
   </details>
  </div>
 </section>
 </main>
-<footer class="wrap"><span data-en="An independent fan project with no affiliation to Tencent, aespa or SM Entertainment.">个人同人作品，与腾讯、aespa 及 SM Entertainment 无隶属关系。</span><a href="https://github.com/tanshan2/infinite-pixels/releases/tag/supernova-music-v1.1.0" data-en="Release notes ↗">版本说明 ↗</a></footer>
+<footer class="wrap"><span data-en="An independent fan project with no affiliation to Tencent, aespa or SM Entertainment.">个人同人作品，与腾讯、aespa 及 SM Entertainment 无隶属关系。</span><a href="https://github.com/tanshan2/infinite-pixels/releases/tag/supernova-studio-v2.4.0" data-en="Release notes ↗">版本说明 ↗</a></footer>
 <dialog id="viewer" aria-label="播放器预览" data-label="Player preview">
  <form method="dialog"><button class="exit" aria-label="关闭" data-label="Close" autofocus>×</button></form>
  <img id="large" alt="">
 </dialog>
-<script src="music.js?v=111"></script>
+<script src="music.js?v=240"></script>
 </body>
 </html>
