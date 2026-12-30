@@ -566,6 +566,27 @@ button{font:inherit;color:inherit}
 .nw-supernova .nw-go{letter-spacing:.07em}
 @media (max-width:1020px){.nw-c{padding:2px 14px 18px}.nw-supernova .nw-go{padding-inline:10px}}
 @media (max-width:860px){.nw{place-items:start center}.nw-in{max-width:510px;gap:16px;padding-top:34px}.nw-row{grid-template-columns:minmax(0,1fr);gap:14px}.nw-pic{aspect-ratio:16/9}.nw-sub{font-size:13px;letter-spacing:.22em}.nw-supernova .nw-pic{aspect-ratio:auto;padding-block:46px 16px}.nw-supernova .nw-c{margin-top:0}.nw-supernova .nw-l{font-size:clamp(23px,7vw,31px)}}
+
+/* A still from Drama, without a project link. */
+.nw-drama{grid-column:1/-1;display:grid;grid-template-columns:clamp(300px,40vh,440px) minmax(0,1fr);align-items:center;overflow:hidden;background:radial-gradient(ellipse at 0% 30%,#562332 0,transparent 67%),linear-gradient(110deg,#31131d,#100e12 84%);border:1px solid #ffafb53d;--d:.16s}
+.nw-drama .nw-still{display:block;width:100%;height:auto;box-shadow:0 0 0 1px #ffafb529,12px 6px 38px #09040966}
+.nw-drama .nw-info{padding:18px clamp(22px,4vw,62px)}
+.nw-drama .nw-k{color:#f5a7ad;letter-spacing:.15em;font-size:11px}
+.nw-drama h2{font:italic 500 clamp(40px,5vh,60px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.035em;margin:10px 0;color:#ffede7}
+.nw-drama .nw-s{font-size:15px;line-height:1.75;max-width:36em;color:#e3d6d0}
+@media (min-width:861px) and (max-height:980px){
+ .nw-in{gap:14px}.nw-top{gap:8px}.nw-row{row-gap:14px}
+ .nw-row .nw-pic{aspect-ratio:auto;height:clamp(192px,25vh,250px)}
+ .nw-supernova .nw-pic{padding:30px 12px 34px}
+ .nw-supernova .nw-pic a{max-width:calc((clamp(192px,25vh,250px) - 64px)*16/9)}
+ .nw-c{padding-bottom:16px;gap:6px}
+}
+@media (max-width:860px){
+ .nw-drama{grid-template-columns:minmax(0,1fr)}
+ .nw-drama .nw-info{padding:20px}
+ .nw-drama .nw-s{font-size:14px}
+ .nw-drama h2{font-size:40px;margin:8px 0}
+}
 @media (max-width:395px){.news-pill{gap:7px;padding-inline:10px;letter-spacing:.02em}.news-pill .k{white-space:nowrap;letter-spacing:.08em}}
 @media (prefers-reduced-motion:reduce){.nw-p,.nw.on .nw-p,.nw-top,.nw.on .nw-top{transition:none;opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pulse::after{animation:none}}
@@ -4920,9 +4941,13 @@ function ncItems() {
 }
 // Reopen the latest releases and previews from the title.
 function newsHTML() { const zh = lang === 'zh';
-  return `<button class="news-pill" type="button" data-newsopen><b class="pulse"></b><span class="k">NEWS · ${String(NEWS.length).padStart(2, '0')}</span><span>${zh ? '《破烂舰队》开放试玩' : 'Play the Junk Navy demo'}</span><u aria-hidden="true">→</u></button>`; }
+  return `<button class="news-pill" type="button" data-newsopen><b class="pulse"></b><span class="k">NEWS · ${String(NEWS.length).padStart(2, '0')}</span><span>${zh ? 'Drama 主题预告' : 'Drama theme preview'}</span><u aria-hidden="true">→</u></button>`; }
 // Project links lead to their own pages. Esc or a click outside the links returns home.
 const NEWS = [
+  { id: 'drama', img: 'assets/drama-41.webp',
+    alt: { zh: 'Drama 的酒红色 ChatGPT 界面，顶部是专辑封面和黑胶唱片，右侧是 aespa 团体写真和成员头像', en: 'The burgundy Drama theme for ChatGPT, with a record sleeve and vinyl above the chat and aespa portraits on the right' },
+    meta: { zh: '预告 · ChatGPT 换肤', en: 'PREVIEW · CHATGPT THEMES' },
+    sum: { zh: '最初，我想给 Codex 换张皮肤。后来，我为网页版 ChatGPT 做了 18 套 aespa 专辑主题。点一下成员头像，写真和 AI 的聊天语气也会跟着换。', en: 'I wanted to give Codex a new look. That idea grew into 18 aespa album themes for ChatGPT on the web. Pick a member to change the photos and give the AI a different chat style.' } },
   { id: 'supernova', live: true, href: WORKS.supernova.url, go: WORKS.supernova.go, img: IMG.supernova, logo: 'Supernova <em>Studio</em>', sub2: { zh: '', en: '' },
     meta: WORKS.supernova.host, sum: WORKS.supernova.sum },
   { id: 'paw', href: 'paw-thread.html', img: 'assets/paw-thread/keychain-poster.jpg', logo: 'PAW <em>&amp;</em> THREAD', sub2: { zh: '', en: '' },
@@ -4936,8 +4961,12 @@ const newsEl = document.getElementById('newsOv');
 function buildNews() { const zh = lang === 'zh';
   newsEl.setAttribute('aria-label', zh ? '新动态' : 'Latest news');
   newsEl.innerHTML = `<div class="nw-in"><button class="nw-x" type="button" data-nwclose aria-label="${zh ? '关闭' : 'Close'}">ESC ✕</button>`
-    + `<div class="nw-top"><span class="nw-k"><b class="pulse"></b>NEWS <i>//</i> ${zh ? '新动态' : 'TRANSMISSION'}</span><canvas class="nw-title" width="1" height="1" aria-label="LATEST NEWS" role="img"></canvas><span class="nw-sub">${zh ? '两款新作 · 一项预告' : 'Two releases · One preview'}</span></div>`
+    + `<div class="nw-top"><span class="nw-k"><b class="pulse"></b>NEWS <i>//</i> ${zh ? '新动态' : 'TRANSMISSION'}</span><canvas class="nw-title" width="1" height="1" aria-label="LATEST NEWS" role="img"></canvas><span class="nw-sub">${zh ? '两款新作 · 两项预告' : 'Two releases · Two previews'}</span></div>`
     + `<div class="nw-row">` + NEWS.map((n, i) => {
+      if (n.id === 'drama') return `<article class="nw-p nw-drama" aria-labelledby="dramaTitle">
+        <img class="nw-still" width="1280" height="800" src="${n.img}" alt="${n.alt[lang]}">
+        <div class="nw-info"><span class="nw-k">0${i + 1} <i>//</i> ${n.meta[lang]}</span><h2 id="dramaTitle">Drama</h2><p class="nw-s">${n.sum[lang]}</p></div>
+      </article>`;
       const href = typeof n.href === 'string' ? n.href + (zh && n.id === 'paw' ? '?lang=zh' : '') : n.href[lang];
       const go = n.go ? n.go[lang] : n.id === 'paw' ? (zh ? '查看项目' : 'View project') : (zh ? '抢先试玩' : 'Play the preview');
       const img = `<img src="${n.img}" alt="" loading="lazy">`;
@@ -4946,12 +4975,12 @@ function buildNews() { const zh = lang === 'zh';
       + `<p class="nw-s">${n.sum[lang]}</p><span class="nw-m">${n.meta[lang]}</span>`
       + `<a class="nw-go" href="${href}">${go} <u aria-hidden="true">→</u></a></div><i class="brk tl"></i><i class="brk br"></i></article>`;
     }).join('') + `</div>`
-    + `<p class="nw-ft">${zh ? '点击项目名称或按钮进入 · 点空白处返回首页' : 'Select a name or button to open a project · click outside to return'}</p></div>`;
+    + `<p class="nw-ft">${zh ? '点空白处返回首页' : 'Click outside to return home'}</p></div>`;
   // the heading, set in the site's own blocky pixel letters
   const cv = newsEl.querySelector('.nw-title'), word = 'LATEST NEWS', px = narrow ? 6 : 9, g = cv.getContext('2d'); cv.width = (word.length * 4 - 1) * px; cv.height = 5 * px;
   [...word].forEach((ch, k) => { const q = F35[ch]; if (!q) return; for (let b = 0; b < 15; b++) if (q[b] === '1') { g.fillStyle = k > 6 ? '#F2A65A' : '#EDE6D3'; g.fillRect((k * 4 + b % 3) * px, ((b / 3) | 0) * px, px - 1, px - 1); } }); }
 function setNews(open) { if (open === newsEl.classList.contains('on')) return; newsEl.classList.toggle('on', open); newsEl.inert = !open; if (open) { newsEl.scrollTop = 0; UI.sheet(true); const x = newsEl.querySelector('.nw-x'); if (x) x.focus({ preventScroll: true }); } else UI.sheet(false); }
-newsEl.addEventListener('click', (e) => { if (e.target.closest('a')) return; setNews(false); });
+newsEl.addEventListener('click', (e) => { if (e.target.closest('a, .nw-drama')) return; setNews(false); });
 document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-newsopen]')) setNews(true); });
 let newsShown = false; function newsAuto() { if (newsShown) return; newsShown = true; if (!sv.id && !cityMode && !/[?&]nonews\b/.test(location.search)) setTimeout(() => { if (!sv.id && !cityMode) setNews(true); }, 900); } // every time the page opens or is reloaded
 function buildIndex() {
