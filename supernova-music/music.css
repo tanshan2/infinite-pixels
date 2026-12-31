@@ -203,3 +203,10 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:1100px){.try{grid-template-columns:32% 64%;gap:4%}}
 @media(max-width:960px){.try{grid-template-columns:1fr;gap:18px;padding-block:32px}.try p{max-width:100%}}
 @media(max-width:600px){.dials{padding:12px}#looks{width:100%;margin-bottom:4px}#looks button{flex:1}.stepper{flex:1}#pin{width:32%}.try p{font-size:14px}}
+
+.upgrade{display:flex;align-items:center;gap:9px;padding:11px 14px;margin-top:10px;border:1px solid rgb(var(--tint) / .42);border-radius:7px;background:rgb(var(--tint) / .09);color:#f5f3ff;text-align:left}
+.upgrade:hover{background:rgb(var(--tint) / .18);border-color:rgb(var(--tint) / .8)}
+.upgrade svg{flex:none;color:#d9d4ff}
+.upgrade strong{font-size:14px;white-space:nowrap}
+.upgrade span{font-size:12px;color:#d1cfe4;margin-left:auto;text-align:right}
+@media(max-width:1100px){.upgrade{padding:10px;gap:6px}.upgrade span{font-size:11px}.upgrade strong{font-size:13px}}
