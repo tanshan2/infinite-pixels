@@ -4,7 +4,7 @@
   const english = document.documentElement.lang === 'en';
   if (english) {
     document.getElementById('macHelp').href = 'https://support.apple.com/en-us/102445';
-    document.title = 'Supernova Studio 2.5.8 · aespa Silver Wing | Infinite Pixels';
+    document.title = 'Supernova Studio 2.5.9 · aespa Silver Wing | Infinite Pixels';
     document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset.en; });
     document.querySelectorAll('[data-label]').forEach(el => el.setAttribute('aria-label', el.dataset.label));
     document.querySelectorAll('[data-home]').forEach(el => { el.href = '../?lang=en'; });
@@ -22,7 +22,7 @@
   function choosePlatform(choice) {
     const current = macAvailable && choice === 'mac' ? 'mac' : 'windows';
     const release = 'https://github.com/tanshan2/infinite-pixels/releases/';
-    const tag = 'supernova-studio-v2.5.8';
+    const tag = 'supernova-studio-v2.5.9';
     document.querySelector('.hash').href = release + 'download/' + tag + '/SHA256SUMS.txt';
     document.querySelector('footer a').href = release + 'tag/' + tag;
     platforms.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.platform === current)));
