@@ -4,7 +4,7 @@
   const english = document.documentElement.lang === 'en';
   if (english) {
     document.getElementById('macHelp').href = 'https://support.apple.com/en-us/102445';
-    document.title = 'Supernova Studio 2.5.6 · aespa Silver Wing | Infinite Pixels';
+    document.title = 'Supernova Studio 2.5.7 · aespa Silver Wing | Infinite Pixels';
     document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset.en; });
     document.querySelectorAll('[data-label]').forEach(el => el.setAttribute('aria-label', el.dataset.label));
     document.querySelectorAll('[data-home]').forEach(el => { el.href = '../?lang=en'; });
@@ -22,7 +22,7 @@
   function choosePlatform(choice) {
     const current = macAvailable && choice === 'mac' ? 'mac' : 'windows';
     const release = 'https://github.com/tanshan2/infinite-pixels/releases/';
-    const tag = 'supernova-studio-v2.5.6';
+    const tag = 'supernova-studio-v2.5.7';
     document.querySelector('.hash').href = release + 'download/' + tag + '/SHA256SUMS.txt';
     document.querySelector('footer a').href = release + 'tag/' + tag;
     platforms.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.platform === current)));
@@ -166,52 +166,70 @@
 
 (() => {
   const $ = id => document.getElementById(id);
-  const word = $('word'), field = $('field'), pin = $('pin');
-  const en = document.documentElement.lang === 'en';
-  const looks = Array.from($('looks').querySelectorAll('button'));
-  let size = 32, locked = false, x = .5, y = .5, drag = null;
-  const constrain = (n, r) => Math.min(1-r, Math.max(r,n));
-  function place() {
-    if (!field.clientWidth || !field.clientHeight) return;
-    word.style.left = 100*constrain(x, word.offsetWidth/(2*field.clientWidth))+'%';
-    word.style.top = 100*constrain(y, word.offsetHeight/(2*field.clientHeight))+'%';
+  const word=$('word'), field=$('field'), pin=$('pin'), region=$('lyrics');
+  const en=document.documentElement.lang==='en';
+  const looks=Array.from($('looks').querySelectorAll('button'));
+  let size=32,locked=false,x=.5,y=.5,drag=null;
+  const constrain=(n,r)=>Math.min(1-r,Math.max(r,n));
+  function place(){
+    if(!field.clientWidth||!field.clientHeight)return;
+    word.style.left=100*constrain(x,word.offsetWidth/(2*field.clientWidth))+'%';
+    word.style.top=100*constrain(y,word.offsetHeight/(2*field.clientHeight))+'%';
   }
-  function resize(step) {
-    size = Math.min(72,Math.max(16,size+step));
-    $('size').value = size;
-    $('smaller').disabled = size <= 16;
-    $('larger').disabled = size >= 72;
-    word.style.width = Math.min(98,size*1.375)+'%';
+  function resize(step){
+    size=Math.min(72,Math.max(16,size+step));
+    $('size').value=size;
+    $('smaller').disabled=size<=16;
+    $('larger').disabled=size>=72;
+    word.style.width=(size<32?size*2:64+(size-32)*.85)+'%';
     place();
   }
   word.addEventListener('load',place);
   window.addEventListener('resize',place);
-  $('smaller').onclick = () => resize(-2);
-  $('larger').onclick = () => resize(2);
-  looks.forEach((el,i) => el.onclick = () => {
-    word.src = 'caption-'+i+'.png';
-    looks.forEach(t=>t.setAttribute('aria-pressed',String(el===t)));
-  });
-  pin.onclick = () => {
-    locked = !locked;
-    drag = null;
+  $('smaller').onclick=()=>resize(-2);
+  $('larger').onclick=()=>resize(2);
+  function select(button,index){
+    const image=button.querySelector('img').getAttribute('src');
+    if(word.getAttribute('src')!==image)word.src=image;
+    region.style.setProperty('--shine',button.dataset.hue);
+    looks.forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+    const name=button.querySelector('span').textContent;
+    $('lookName').textContent=name;
+    $('lookNumber').textContent=String(index+1).padStart(2,'0')+' / 09';
+    word.alt='Supernova · '+name;
+  }
+  looks.forEach((button,index)=>{button.onclick=()=>select(button,index)});
+  select(looks[3],3);
+  pin.onclick=()=>{
+    locked=!locked;
+    drag=null;
     field.classList.toggle('fixed',locked);
     pin.setAttribute('aria-pressed',String(locked));
-    pin.textContent = en ? (locked?'Unlock':'Lock') : (locked?'解锁':'锁定');
+    word.tabIndex=locked?-1:0;
+    pin.textContent=en?(locked?'Unlock':'Lock'):(locked?'解锁':'锁定');
   };
-  word.onpointerdown = e => {
-    if(locked || !e.isPrimary || e.button !== 0)return;
-    const r = word.getBoundingClientRect();
-    drag = {id:e.pointerId,dx:e.clientX-r.x-r.width/2,dy:e.clientY-r.y-r.height/2};
+  function move(a,b){
+    x=constrain(a,word.offsetWidth/(2*field.clientWidth));
+    y=constrain(b,word.offsetHeight/(2*field.clientHeight));
+    place();
+  }
+  word.onpointerdown=e=>{
+    if(locked||!e.isPrimary||e.button!==0)return;
+    const r=word.getBoundingClientRect();
+    drag={id:e.pointerId,dx:e.clientX-r.x-r.width/2,dy:e.clientY-r.y-r.height/2};
     word.setPointerCapture(e.pointerId);
   };
-  word.onpointermove = e => {
-    if (locked || drag?.id !== e.pointerId) return;
+  word.onpointermove=e=>{
+    if(locked||drag?.id!==e.pointerId)return;
     const r=field.getBoundingClientRect();
-    x=constrain((e.clientX-r.x-drag.dx)/r.width,word.offsetWidth/(2*r.width));
-    y=constrain((e.clientY-r.y-drag.dy)/r.height,word.offsetHeight/(2*r.height));
-    place();
+    move((e.clientX-r.x-drag.dx)/r.width,(e.clientY-r.y-drag.dy)/r.height);
   };
-  word.onlostpointercapture = () => { drag=null; };
+  word.onkeydown=e=>{
+    const off={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+    if(!off||locked||e.ctrlKey||e.metaKey||e.altKey)return;
+    e.preventDefault();
+    move(x+off[0]*.025,y+off[1]*.025);
+  };
+  word.onlostpointercapture=()=>{drag=null};
   resize(0);
 })();

@@ -181,28 +181,42 @@ body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .archive{font-size:12px;color:#a4a5bd}
-.try{display:grid;grid-template-columns:33% 61%;gap:6%;align-items:center;padding-block:52px;border-bottom:1px solid var(--line)}
-.try p{color:#b5b7cf;max-width:34ch;line-height:1.85;font-size:15px}
-.sandbox{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 20% -25%,rgb(var(--tint)/.32),transparent 65%),linear-gradient(165deg,#151933,#0a0b14)}
-#field{position:relative;overflow:hidden;height:clamp(155px,15vw,214px);background:radial-gradient(ellipse,#dfe6ff20,transparent 54%)}
-#field:before,#field:after{content:"";position:absolute;inset:26% -4%;border:1px solid rgb(var(--tint)/.22);border-radius:50%;transform:rotate(-10deg);pointer-events:none}
-#field:after{transform:rotate(-13deg);inset:29% -9%;opacity:.6}
-#word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44%;max-width:98%;max-height:98%;object-fit:contain;user-select:none;-webkit-user-drag:none;cursor:grab;touch-action:none;z-index:1}
+.lyricJump{color:#d8d1ff;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ada0ed88}
+.lyricJump:hover{color:white}
+.try{--shine:117 230 255;display:grid;grid-template-columns:34% minmax(0,1fr);grid-template-areas:"copy preview" "styles preview";align-items:start;gap:22px 6%;padding-block:54px;border-bottom:1px solid var(--line);scroll-margin-block:22px}
+.lyricCopy{grid-area:copy}
+.try p{color:#b5b7cf;max-width:42ch;line-height:1.75;font-size:15px}
+#looks{grid-area:styles;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#looks button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;padding:7px 5px 9px;border:1px solid #c6ccff24;border-radius:10px;background:linear-gradient(155deg,#191b2a,#10111c);font-size:13px;color:#c8cce0;line-height:1.45;transition:border-color .16s,background-color .16s}
+#looks img{width:100%;height:clamp(29px,2.75vw,42px);object-fit:contain;pointer-events:none}
+#looks button:hover{color:white;border-color:#cfd6ff83}
+#looks button[aria-pressed=true]{border-color:rgb(var(--shine)/.9);color:white;background:linear-gradient(145deg,rgb(var(--shine)/.16),#151624);box-shadow:inset 0 0 16px rgb(var(--shine)/.07)}
+#looks button[aria-pressed=true]:after{content:"";position:absolute;right:7px;top:7px;width:5px;height:5px;border-radius:50%;background:rgb(var(--shine));box-shadow:0 0 10px rgb(var(--shine)/.78)}
+.sandbox{grid-area:preview;align-self:stretch;display:grid;grid-template-rows:minmax(214px,1fr) auto;min-width:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0c0e19}
+#field{position:relative;overflow:hidden;background:radial-gradient(ellipse at 25% -26%,rgb(var(--shine)/.32),transparent 68%),radial-gradient(ellipse at 90% 116%,rgb(var(--shine)/.16),transparent 50%),linear-gradient(150deg,#151932,#090a14 72%)}
+#field:before,#field:after{content:"";position:absolute;inset:26% -8%;border:1px solid rgb(var(--shine)/.22);border-radius:50%;transform:rotate(-10deg);pointer-events:none}
+#field:after{transform:rotate(-15deg);inset:29% -6%;opacity:.7}
+#word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64%;max-width:98%;max-height:98%;object-fit:contain;user-select:none;-webkit-user-drag:none;cursor:grab;touch-action:none;z-index:1}
 #word:active{cursor:grabbing}
-#field.fixed #word{pointer-events:none}
+#field.fixed #word{pointer-events:none;cursor:default}
+#word:focus-visible{outline:1px dashed #dee7ff73;outline-offset:-3px;border-radius:8px}
 .dials,.dials div{display:flex;align-items:center;gap:5px}
-.dials{background:#080913a8;border-top:1px solid var(--line);padding:11px 14px;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.dials button,.dials output{min-width:35px;text-align:center;min-height:36px;line-height:36px;font-size:14px;font-variant-numeric:tabular-nums}
-.dials button{padding-inline:11px;border-radius:6px;background:#b1b2ff0e;color:#d0d4ec;transition:.18s}
+.dials{border-top:1px solid var(--line);padding:12px 16px;gap:16px;min-width:0}
+.dials button,.dials output{min-width:36px;text-align:center;min-height:38px;line-height:38px;font-size:14px;font-variant-numeric:tabular-nums}
+.dials button{padding-inline:11px;border-radius:7px;background:#b1b2ff12;color:#e0e3f9;transition:.16s}
 .dials button:hover{background:#ffffff24;color:white}
-.dials button[aria-pressed=true]{background:#e1dfff;color:#0c0d1b}
+.dials button[aria-pressed=true]{background:rgb(var(--shine));color:#0c0d1b}
 .dials button:disabled{opacity:.4;cursor:default}
 .stepper button{font-size:18px}
-#pin{min-width:78px}
+.dials .picked{margin-right:auto;gap:10px;font-size:14px;color:#f4f5ff;white-space:nowrap}
+#lookNumber{font:12px/1.5 Consolas,monospace;letter-spacing:.08em;color:rgb(var(--shine))}
+#pin{min-width:80px}
 #macHelp{color:#c9c4fa}
-@media(max-width:1100px){.try{grid-template-columns:32% 64%;gap:4%}}
-@media(max-width:960px){.try{grid-template-columns:1fr;gap:18px;padding-block:32px}.try p{max-width:100%}}
-@media(max-width:600px){.dials{padding:12px}#looks{width:100%;margin-bottom:4px}#looks button{flex:1}.stepper{flex:1}#pin{width:32%}.try p{font-size:14px}}
+@media(max-width:1100px){.try{grid-template-columns:36% minmax(0,1fr);column-gap:4%}}
+@media(max-width:960px){.try{grid-template-columns:1fr;grid-template-areas:"copy" "preview" "styles";gap:16px;padding-block:36px;max-width:660px}.try p{max-width:100%}#looks img{height:39px}.sandbox{grid-template-rows:clamp(150px,36vw,248px) auto}}
+@media(max-width:600px){.dials{padding:10px;gap:10px}.dials button,.dials output{min-width:32px}.dials button{padding-inline:8px}.dials .picked{gap:6px;font-size:13px}#pin{min-width:64px}.try p{font-size:14px}#looks{gap:6px}#looks img{height:clamp(25px,7.5vw,38px)}#looks button{padding:7px 3px;font-size:12px}}
+@media(max-width:420px){#lookNumber{display:none}.dials{gap:7px}.dials .stepper{gap:1px}}
+@media(forced-colors:active){#looks button[aria-pressed=true],#pin[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}}
 
 .upgrade{display:flex;align-items:center;gap:9px;padding:11px 14px;margin-top:10px;border:1px solid rgb(var(--tint) / .42);border-radius:7px;background:rgb(var(--tint) / .09);color:#f5f3ff;text-align:left}
 .upgrade:hover{background:rgb(var(--tint) / .18);border-color:rgb(var(--tint) / .8)}
