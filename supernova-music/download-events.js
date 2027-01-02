@@ -23,14 +23,15 @@
     return memory.id;
   }
 
-  function observe(id, platform, suffix) {
+  function observe(id, platform, suffix, exactUrl) {
     const link = document.getElementById(id);
     if (!link) return;
     function record(event) {
       if (!event.isTrusted || event.defaultPrevented || optedOut()) return;
       if (event.type === 'auxclick' ? event.button !== 1 : event.button !== 0) return;
       if (event.detail > 1 || link.closest('[hidden]') || link.getAttribute('aria-disabled') === 'true') return;
-      if (!link.href.startsWith('https://github.com/tanshan2/infinite-pixels/releases/download/') ||
+      if (exactUrl ? link.href !== exactUrl :
+          !link.href.startsWith('https://github.com/tanshan2/infinite-pixels/releases/download/') ||
           !link.href.endsWith(suffix)) return;
       // This independent request must never intercept, delay or retry the download.
       try {
@@ -46,4 +47,6 @@
   }
   observe('setup', 'windows', '-Windows-x64.zip');
   observe('macZip', 'mac', '-Mac.zip');
+  observe('windowsCN', 'windows', null, 'https://tanshan2.github.io/supernova-studio-downloads/2.5.9/Supernova-Studio-2.5.9-Windows-x64.zip');
+  observe('macCN', 'mac', null, 'https://tanshan2.github.io/supernova-studio-downloads/2.5.9/Supernova-Studio-2.5.9-Mac.zip');
 })();

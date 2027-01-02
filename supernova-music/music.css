@@ -233,3 +233,19 @@ body:has(dialog[open]){overflow:hidden}
 .upgrade strong{font-size:14px;white-space:nowrap}
 .upgrade span{font-size:12px;color:#d1cfe4;margin-left:auto;text-align:right}
 @media(max-width:1100px){.upgrade{padding:10px;gap:6px}.upgrade span{font-size:11px}.upgrade strong{font-size:13px}}
+
+/* Studio download routes */
+.regional{margin-bottom:10px}
+.regional .primary small{font:600 12px/1.25 system-ui,sans-serif;opacity:.74;border-left:1px solid #30264750;padding-left:10px;margin-left:3px}
+.transfer{background:linear-gradient(120deg,rgb(var(--tint)/.16),#181921);border:1px solid rgb(var(--tint)/.56);border-radius:8px;padding:10px 14px;text-align:left;font-size:13px}
+.transfer-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.transfer-row strong{font-weight:600;overflow-wrap:anywhere}
+.transfer-row button,.transfer a{color:#e4ddff;font-weight:600;white-space:nowrap;min-height:24px}
+.transfer a{display:inline-block;padding:5px 0;text-decoration:underline;text-underline-offset:4px}
+.transfer-row button:hover,.transfer a:hover{color:white}
+.transfer .rate,.transfer .cancel{color:#cac7de;font-size:12px;font-variant-numeric:tabular-nums}
+.transfer progress{display:block;width:100%;height:6px;border:0;margin:7px 0;appearance:none;border-radius:6px;background:#414056;overflow:hidden}
+.transfer progress::-webkit-progress-bar{background:#414056}
+.transfer progress::-webkit-progress-value{background:linear-gradient(90deg,#a599ff,#cbecff);border-radius:5px}
+.transfer progress::-moz-progress-bar{background:#c6bafe;border-radius:5px}
+@media(max-width:390px){.transfer{padding:8px 10px}.regional .primary small{font-size:11px}}
