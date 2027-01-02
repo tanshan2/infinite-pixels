@@ -47,6 +47,6 @@
   }
   observe('setup', 'windows', '-Windows-x64.zip');
   observe('macZip', 'mac', '-Mac.zip');
-  observe('windowsCN', 'windows', null, 'https://tanshan2.github.io/supernova-studio-downloads/2.5.9/Supernova-Studio-2.5.9-Windows-x64.zip');
+  observe('windowsCN', 'windows', null, 'https://tanshan2.github.io/supernova-studio-downloads/2.6.3/Supernova-Studio-2.6.3-Windows-x64.zip');
   observe('macCN', 'mac', null, 'https://tanshan2.github.io/supernova-studio-downloads/2.5.9/Supernova-Studio-2.5.9-Mac.zip');
 })();
